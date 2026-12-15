@@ -72,6 +72,7 @@ footer .btn{margin:16px 0}footer small{display:block;font-size:11px;color:#9dbca
 .rec{padding:4px 0 12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .chips span{font-size:12px;background:#e2f2e8;color:#0f3f2b;border-radius:8px;padding:3px 8px;font-weight:600}
 .rec h4{font-size:14px;margin:12px 0 6px;color:#14573a}.rec ul,.rec ol{padding-left:20px}.rec li{margin-bottom:6px;line-height:1.4;font-size:14px}
+.dk{width:100%;font-size:13px;color:#14573a}.tip{font-size:14px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -108,7 +109,12 @@ papafr:["Papas a la Francesa Toastatas 500 g",4750,500],
 crema:["Crema de Leche Larga Vida 200 g",2400,200],
 arandano:["Arándanos 125 g",6500,125],
 aceite:["Aceite Vegetal Imatá 3.000 ml",19490,3000],
-sal:["Sal Refisal 1.000 g",2900,1000]};
+sal:["Sal Refisal 1.000 g",2900,1000],
+jnaranja:["Jugo Naranja Fresco Tree Fruts 1 L",6600,1000],
+jmandarina:["Jugo de Mandarina Tree Fruts 1 L",8250,1000],
+pulpa:["Pulpa Congelada Tree Fruts 3 und 480 g (mango, mora y guanábana)",6300,750],
+gaseosa:["Gaseosa Coca-Cola Original 1.750 ml",6490,1750],
+agua:["Agua sin gas Omi 5.000 ml",3750,5000]};
 const F=["Estufa","Fogón de leña","Olla a presión"],H=["Horno","Freidora de aire"],M=["Microondas"];
 const R={
 des:[
@@ -140,6 +146,8 @@ fuerte:[
 ["Nuggets de pollo con papas a la francesa",{nuggets:150,papafr:150},[...H,...F]],
 ["Pechuga gratinada con queso y papa",{pechugaf:150,queso:60,papa:250},[...H,...F]],
 ["Salmón a la plancha con arroz y ensalada",{salmon:120,arroz:80,tomate:80,limon:20},[...F,...H]]]};
+const DK={"Jugo de naranja":"jnaranja","Jugo de mandarina":"jmandarina","Jugo de mora":"pulpa","Jugo de mango":"pulpa","Jugo de guanábana":"pulpa","Gaseosa":"gaseosa","Agua":"agua"};
+const TIP={"Jugo de mora":"Licue 1 sobre de pulpa de mora (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de mango":"Licue 1 sobre de pulpa de mango (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de guanábana":"Licue 1 sobre de pulpa de guanábana (descongelada) con 600 ml de agua o leche y endulce al gusto."};
 const NM={pollo:"pechuga de pollo",tilapia:"filete de tilapia",atun:"atún en agua",huevo:"huevo",leche:"leche",queso:"queso mozzarella",arroz:"arroz",lenteja:"lentejas",papa:"papa",tomate:"tomate",cebolla:"cebolla cabezona",platano:"plátano",banano:"banano",manzana:"manzana",limon:"limón",salmon:"salmón",camaron:"camarones",pechugaf:"pechuga en filetes",milanesa:"milanesa de pollo",nuggets:"nuggets de pollo",papafr:"papas a la francesa",crema:"crema de leche",arandano:"arándanos"};
 const ARROZ="Lave el arroz y póngalo en una olla con el doble de agua que de arroz y una pizca de sal. Cuando hierva, tape y baje el fuego al mínimo 18 minutos. Apague y déjelo tapado 5 minutos más.";
 const T={
@@ -179,19 +187,19 @@ function meal(s,p){
  if(!s.r)return el("p",s.m+": sin opción con lo que marcó");
  const rec=T[s.r[0]]||[20,["Prepare los ingredientes y cocínelos hasta que estén listos."]];
  const d=el("details",null,"meal"),sm=el("summary");
- sm.append(el("span",s.m,"mk"),el("b",s.r[0]),el("em",rec[0]+" min"));
+ sm.append(el("span",s.m,"mk"),el("b",s.r[0]),el("em",rec[0]+" min"));if(s.drink)sm.append(el("span","Para tomar: "+s.drink.toLowerCase(),"dk"));
  const body=el("div",null,"rec"),chips=el("p",null,"chips");
  chips.append(el("span","Tiempo: "+rec[0]+" min"),el("span","Porciones: "+p.people));
  body.append(chips,el("h4","Ingredientes"));
  const ing=el("ul");Object.entries(s.r[1]).forEach(([k,q])=>ing.append(el("li",line(k,q*p.portions))));
  ing.append(el("li","Sal, pimienta y aceite al gusto"));
  const st=el("ol");rec[1].forEach(t=>st.append(el("li",t)));
- body.append(ing,el("h4","Paso a paso"),st);d.append(sm,body);
+ body.append(ing,el("h4","Paso a paso"),st);if(s.drink)body.append(el("h4","Para tomar"),el("p",s.drink+": 1 vaso (250 ml) por persona. "+(TIP[s.drink]||"Listo para tomar."),"tip"));d.append(sm,body);
  d.addEventListener("toggle",()=>{if(d.open)track("receta_abierta",{receta:s.r[0]})});
  return d}
 const NO={Pescado:["atun","tilapia","salmon","camaron"],"Lácteos":["leche","queso","crema"],Huevo:["huevo"],Pollo:["pollo","pechugaf","milanesa","nuggets"]};
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
-const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg"};
+const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg",jnaranja:"Jugo de naranja 1 L",jmandarina:"Jugo de mandarina 1 L",pulpa:"Pulpa congelada de fruta (mora, mango, guanábana)",gaseosa:"Gaseosa 1,75 L",agua:"Agua sin gas 5 L"};
 const Q=[
 {k:"tienda",t:"¿Dónde le queda más fácil comprar?",o:["D1","Ara","Éxito","Jumbo","Olímpica"]},
 {k:"gente",t:"¿Cuántos comen en la casa?",n:[["a","Adultos (18 o más)"],["n0","Niños de 0 a 2"],["n1","Niños de 3 a 7"],["n2","Niños de 8 a 12"],["n3","De 13 a 17"]]},
@@ -199,7 +207,8 @@ const Q=[
 {k:"dias",t:"¿Qué días quiere cocinar?",o:DIAS,m:1},
 {k:"comidas",t:"¿Qué comidas?",o:["Desayuno","Almuerzo","Comida"],m:1},
 {k:"cocina",t:"¿En qué puede cocinar?",o:["Estufa","Horno","Microondas","Olla a presión","Freidora de aire","Fogón de leña"],m:1},
-{k:"no",t:"¿Hay algo que no coman?",o:["Comemos de todo","Pollo","Pescado","Lácteos","Huevo"],m:1}];
+{k:"no",t:"¿Hay algo que no coman?",o:["Comemos de todo","Pollo","Pescado","Lácteos","Huevo"],m:1},
+{k:"bebidas",t:"¿Qué quieren tomar con las comidas?",o:["Jugo de naranja","Jugo de mandarina","Jugo de mora","Jugo de mango","Jugo de guanábana","Gaseosa","Agua","Sin bebidas"],m:1}];
 let A={gente:{a:1,n0:0,n1:0,n2:0,n3:0}},i=0;
 try{Object.assign(A,JSON.parse(localStorage.getItem("qhpc"))||{})}catch(e){}
 const app=document.getElementById("app");
@@ -226,7 +235,7 @@ function ask(){
   const on=()=>q.m?(A[q.k]||[]).includes(o):A[q.k]===o;
   b.setAttribute("aria-pressed",on());
   b.onclick=()=>{if(q.m){let s=A[q.k]||[];s=s.includes(o)?s.filter(x=>x!==o):[...s,o];
-    if(q.k==="no")s=o==="Comemos de todo"?s.filter(x=>x===o):s.filter(x=>x!=="Comemos de todo");A[q.k]=s}else A[q.k]=o;
+    const X={no:"Comemos de todo",bebidas:"Sin bebidas"}[q.k];if(X)s=o===X?s.filter(x=>x===o):s.filter(x=>x!==X);A[q.k]=s}else A[q.k]=o;
     [...app.querySelectorAll("button[aria-pressed]")].forEach((x,j)=>x.setAttribute("aria-pressed",q.m?(A[q.k]||[]).includes(q.o[j]):A[q.k]===q.o[j]));err.textContent=""};
   app.append(b)});
  app.append(err);
@@ -246,10 +255,14 @@ function plan(){
  DIAS.filter(d=>A.dias.includes(d)).forEach(d=>["Desayuno","Almuerzo","Comida"].filter(m=>A.comidas.includes(m)).forEach(m=>{
   const t=m==="Desayuno"?"des":"fuerte",list=R[t].filter(ok);
   slots.push({d,m,t,r:list.length?list[count[t]++%list.length]:null})}));
+ const bev=(A.bebidas||[]).filter(x=>DK[x]);let di=0;
+ slots.forEach(s=>{s.drink=bev.length&&s.r?bev[di++%bev.length]:null});
  const max=+A.plata.replace(/\D/g,"");
  const cart=(extra)=>{const need={};slots.forEach(s=>s.r&&Object.entries(s.r[1]).forEach(([k,q])=>need[k]=(need[k]||0)+q*portions));
   const units={};Object.entries(need).forEach(([k,q])=>units[k]=Math.ceil(q/P[k][2]-1e-9));
   if(slots.some(s=>s.r)){units.sal=1;if(max>=200000)units.aceite=1}
+  const ml={};slots.forEach(s=>{if(s.drink)ml[s.drink]=(ml[s.drink]||0)+250*portions});
+  Object.entries(ml).forEach(([d,v])=>{const k=DK[d],n=Math.ceil(v/P[k][2]-1e-9);units[k]=k==="pulpa"?Math.max(units[k]||0,n):(units[k]||0)+n});
   Object.entries(extra||{}).forEach(([k,n])=>units[k]=(units[k]||0)+n);
   const items=Object.entries(units).map(([k,n])=>[A.tienda==="D1"?P[k][0]:G[k],n,n*P[k][1]]);
   return{items,total:items.reduce((a,x)=>a+x[2],0)}};
@@ -284,7 +297,7 @@ function result(){
   box.append(meal(s,p))});
  app.append(el("h3","Lista de mercado"));
  p.items.forEach(([n,q,v])=>{const r=el("div",null,"row");r.append(el("span",q+" × "+n),el("span",d1?money(v):""));app.append(r)});
- app.append(el("p","No incluye condimentos ni especias. Los precios son de la página de D1, diciembre de 2026, y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
+ app.append(el("p","No incluye condimentos ni especias. Las bebidas se calculan con un vaso de 250 ml por persona en cada comida. Los precios son de la página de D1, diciembre de 2026, y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
  const txt="¿Qué hay pa' comer?\n\nLista de mercado ("+A.tienda+"):\n"+p.items.map(([n,q,v])=>"- "+q+" x "+n+(d1?": "+money(v):"")).join("\n")+(d1?"\nTotal: "+money(p.total):"")+"\n\nHaga la suya gratis: "+APP_URL;
  const w=el("a","Enviar lista por WhatsApp","btn go");w.href="https://wa.me/?text="+encodeURIComponent(txt);w.style.marginTop="16px";w.onclick=()=>track("enviar_lista_whatsapp",{tienda:A.tienda});
  const again=el("button","Cambiar respuestas");again.onclick=()=>{i=0;ask();scrollTo(0,0)};
