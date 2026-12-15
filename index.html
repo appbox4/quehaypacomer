@@ -81,7 +81,17 @@ cebolla:["Cebolla Cabezona 1 kg",3700,1000],
 platano:["Plátano 1 kg",3650,1000],
 banano:["Banano unidad",500,1],
 manzana:["Manzana Royal Gala 1 kg",10500,1000],
-limon:["Limón Tahití 1 kg",3800,1000]};
+limon:["Limón Tahití 1 kg",3800,1000],
+salmon:["Filetes de Salmón Captain Bay 350 g",21950,350],
+camaron:["Camarón Precocido Captain Bay 400 g",19200,400],
+pechugaf:["Filetes de Pechuga Brasset 600 g",16800,600],
+milanesa:["Milanesa de Pollo Apanada Brasset 320 g",8490,320],
+nuggets:["Nuggets de Pollo Premium Brasset 300 g",7850,300],
+papafr:["Papas a la Francesa Toastatas 500 g",4750,500],
+crema:["Crema de Leche Larga Vida 200 g",2400,200],
+arandano:["Arándanos 125 g",6500,125],
+aceite:["Aceite Vegetal Imatá 3.000 ml",19490,3000],
+sal:["Sal Refisal 1.000 g",2900,1000]};
 const F=["Estufa","Fogón de leña","Olla a presión"],H=["Horno","Freidora de aire"],M=["Microondas"];
 const R={
 des:[
@@ -90,7 +100,11 @@ des:[
 ["Huevo cocido y banano",{huevo:2,banano:1},F],
 ["Plátano con queso",{platano:200,queso:40},[...F,...H,...M]],
 ["Huevos con papa",{huevo:2,papa:200},F],
-["Banano y manzana",{banano:1,manzana:150},null]],
+["Banano y manzana",{banano:1,manzana:150},null],
+["Huevos revueltos con queso, fruta y leche",{huevo:2,queso:50,manzana:150,leche:200},[...F,...M]],
+["Omelette de queso con arándanos y leche",{huevo:3,queso:60,arandano:40,leche:200},[...F,...M]],
+["Huevos con papa y queso",{huevo:2,papa:150,queso:40},F],
+["Plátano con queso y crema de leche",{platano:200,queso:50,crema:30},[...F,...H]]],
 fuerte:[
 ["Pollo con arroz y ensalada",{pollo:150,arroz:90,tomate:80,cebolla:30},F],
 ["Lentejas con arroz",{lenteja:80,arroz:70,tomate:50,cebolla:30},F],
@@ -101,14 +115,21 @@ fuerte:[
 ["Pollo con papa al horno",{pollo:150,papa:250,limon:20},H],
 ["Papa con atún y tomate",{papa:300,atun:85,tomate:80},[...M,...H,...F]],
 ["Papa con queso y tomate",{papa:300,queso:50,tomate:80},[...M,...H]],
-["Ensalada de atún y banano",{atun:85,tomate:120,cebolla:30,banano:1},null]]};
-const NO={Pescado:["atun","tilapia"],"Lácteos":["leche","queso"],Huevo:["huevo"],Pollo:["pollo"]};
+["Ensalada de atún y banano",{atun:85,tomate:120,cebolla:30,banano:1},null],
+["Salmón al horno con papa",{salmon:130,papa:250,limon:20},H],
+["Arroz con camarones",{camaron:130,arroz:90,cebolla:30,tomate:60},F],
+["Pechuga a la plancha con papa",{pechugaf:150,papa:250,tomate:60},[...F,...H]],
+["Milanesa de pollo con arroz y ensalada",{milanesa:110,arroz:90,tomate:80,cebolla:30},[...F,...H]],
+["Nuggets de pollo con papas a la francesa",{nuggets:150,papafr:150},[...H,...F]],
+["Pechuga gratinada con queso y papa",{pechugaf:150,queso:60,papa:250},[...H,...F]],
+["Salmón a la plancha con arroz y ensalada",{salmon:120,arroz:80,tomate:80,limon:20},[...F,...H]]]};
+const NO={Pescado:["atun","tilapia","salmon","camaron"],"Lácteos":["leche","queso","crema"],Huevo:["huevo"],Pollo:["pollo","pechugaf","milanesa","nuggets"]};
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
-const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg"};
+const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg"};
 const Q=[
 {k:"tienda",t:"¿Dónde le queda más fácil comprar?",o:["D1","Ara","Éxito","Jumbo","Olímpica"]},
 {k:"gente",t:"¿Cuántos comen en la casa?",n:[["a","Adultos (18 o más)"],["n0","Niños de 0 a 2"],["n1","Niños de 3 a 7"],["n2","Niños de 8 a 12"],["n3","De 13 a 17"]]},
-{k:"plata",t:"¿Cuánto tiene para este mercado?",o:["$100.000","$200.000","$300.000","$500.000"]},
+{k:"plata",t:"¿Cuánto tiene para este mercado?",o:["$100.000","$200.000","$300.000","$500.000","$700.000","$1.000.000"]},
 {k:"dias",t:"¿Qué días quiere cocinar?",o:DIAS,m:1},
 {k:"comidas",t:"¿Qué comidas?",o:["Desayuno","Almuerzo","Comida"],m:1},
 {k:"cocina",t:"¿En qué puede cocinar?",o:["Estufa","Horno","Microondas","Olla a presión","Freidora de aire","Fogón de leña"],m:1},
@@ -157,26 +178,45 @@ function plan(){
  DIAS.filter(d=>A.dias.includes(d)).forEach(d=>["Desayuno","Almuerzo","Comida"].filter(m=>A.comidas.includes(m)).forEach(m=>{
   const t=m==="Desayuno"?"des":"fuerte",list=R[t].filter(ok);
   slots.push({d,m,t,r:list.length?list[count[t]++%list.length]:null})}));
- const cart=()=>{const need={};slots.forEach(s=>s.r&&Object.entries(s.r[1]).forEach(([k,q])=>need[k]=(need[k]||0)+q*portions));
-  const items=Object.entries(need).map(([k,q])=>{const n=Math.ceil(q/P[k][2]-1e-9);return[A.tienda==="D1"?P[k][0]:G[k],n,n*P[k][1]]});
+ const max=+A.plata.replace(/\D/g,"");
+ const cart=(extra)=>{const need={};slots.forEach(s=>s.r&&Object.entries(s.r[1]).forEach(([k,q])=>need[k]=(need[k]||0)+q*portions));
+  const units={};Object.entries(need).forEach(([k,q])=>units[k]=Math.ceil(q/P[k][2]-1e-9));
+  if(slots.some(s=>s.r)){units.sal=1;if(max>=200000)units.aceite=1}
+  Object.entries(extra||{}).forEach(([k,n])=>units[k]=(units[k]||0)+n);
+  const items=Object.entries(units).map(([k,n])=>[A.tienda==="D1"?P[k][0]:G[k],n,n*P[k][1]]);
   return{items,total:items.reduce((a,x)=>a+x[2],0)}};
- const max=+A.plata.replace(/\D/g,"");let c=cart(),changed=false;
+ let c=cart(),changed=false,upgraded=false;
  for(let n=0;n<60&&c.total>max;n++){let best=null;
   slots.forEach(s=>{if(!s.r)return;const old=s.r;R[s.t].filter(ok).forEach(r=>{s.r=r;const t=cart().total;if(t<c.total&&(!best||t<best.t))best={s,r,t};});s.r=old});
   if(!best)break;best.s.r=best.r;c=cart();changed=true}
- return{slots,max,changed,...c};
+ const target=max*.97;
+ if(c.total<=target)for(let pass=0;pass<6;pass++){let moved=false;
+  slots.forEach(s=>{if(!s.r)return;const old=s.r,u={};slots.forEach(x=>x.r&&(u[x.r[0]]=(u[x.r[0]]||0)+1));
+   const same=slots.filter(x=>x.t===s.t).length,opts=R[s.t].filter(ok),cap=Math.max(1,Math.ceil(same/opts.length));
+   let best=old,bt=cart().total;
+   opts.forEach(r=>{if(r===old||(u[r[0]]||0)>=cap)return;s.r=r;const t=cart().total;if(t<=target&&t>bt){best=r;bt=t}});
+   s.r=best;if(best!==old){moved=true;upgraded=true}});
+  if(!moved)break}
+ const pool=["manzana","arandano","leche","huevo","queso","papafr","nuggets","pechugaf","salmon","camaron","crema"].filter(k=>!banned.includes(k)),extra={};
+ if(slots.some(s=>s.r))for(let round=0;round<12;round++){let add=false;
+  pool.forEach(k=>{if(cart({...extra,[k]:(extra[k]||0)+1}).total<=target){extra[k]=(extra[k]||0)+1;add=true}});
+  if(!add)break}
+ c=cart(extra);
+ return{slots,max,changed,upgraded,extras:Object.keys(extra).length>0,...c};
 }
 function result(){
  const p=plan(),d1=A.tienda==="D1";app.innerHTML="";
  const t=el("div",null,"total");t.append(el("span",d1?"Su mercado en D1 cuesta aproximadamente":"Todavía no tenemos precios de "+A.tienda+". Como referencia, en D1 costaría"),el("b",money(p.total)),
-  el("span",!d1?"En "+A.tienda+" el valor puede ser distinto.":p.total<=p.max?"Le sobran "+money(p.max-p.total):"Se pasa por "+money(p.total-p.max)+". Pruebe con menos días o comidas."));
+  el("span",!d1?"En "+A.tienda+" el valor puede ser distinto.":p.total<=p.max?"Le sobran "+money(p.max-p.total)+(p.max-p.total>p.max*.15?". Agregue más días o comidas para aprovecharlo.":""):"Se pasa por "+money(p.total-p.max)+". Pruebe con menos días o comidas."));
  app.append(t);if(p.changed)app.append(el("p","Cambiamos algunos platos para acercarnos a su presupuesto.","muted"));
+ if(p.upgraded)app.append(el("p","Usamos platos con mejores ingredientes para aprovechar su presupuesto.","muted"));
+ if(p.extras)app.append(el("p","Agregamos extras (fruta, leche, queso y más) para completar su presupuesto.","muted"));
  app.append(el("h3","Menú de la semana"));
  let box,last;p.slots.forEach(s=>{if(s.d!==last){box=el("div",null,"day");box.append(el("b",s.d));app.append(box);last=s.d}
   box.append(el("p",s.m+": "+(s.r?s.r[0]:"sin opción con lo que marcó")))});
  app.append(el("h3","Lista de mercado"));
  p.items.forEach(([n,q,v])=>{const r=el("div",null,"row");r.append(el("span",q+" × "+n),el("span",d1?money(v):""));app.append(r)});
- app.append(el("p","No incluye aceite, sal ni condimentos. Los precios son de la página de D1, diciembre de 2026, y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
+ app.append(el("p","No incluye condimentos ni especias. Los precios son de la página de D1, diciembre de 2026, y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
  const txt="¿Qué hay pa' comer?\n\nLista de mercado ("+A.tienda+"):\n"+p.items.map(([n,q,v])=>"- "+q+" x "+n+(d1?": "+money(v):"")).join("\n")+(d1?"\nTotal: "+money(p.total):"")+"\n\nHaga la suya gratis: "+APP_URL;
  const w=el("a","Enviar lista por WhatsApp","btn go");w.href="https://wa.me/?text="+encodeURIComponent(txt);w.style.marginTop="16px";
  const again=el("button","Cambiar respuestas");again.onclick=()=>{i=0;ask();scrollTo(0,0)};
