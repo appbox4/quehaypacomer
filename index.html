@@ -61,6 +61,17 @@ button,.btn{background:#fff;font-weight:600;border-width:1.5px}
 footer{background:#0f3f2b;color:#cfe3d7;text-align:center;padding:28px 20px 32px;font-size:13px;line-height:1.6}
 footer img{width:52px;height:52px;border-radius:13px}footer strong{display:block;color:#fff;font-size:17px;margin-top:6px}
 footer .btn{margin:16px 0}footer small{display:block;font-size:11px;color:#9dbcab}
+.meal{border-top:1px solid #e3eae4}.meal:first-of-type{border-top:0}
+.meal summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:10px 26px 10px 0;position:relative}
+.meal summary::-webkit-details-marker{display:none}
+.meal summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:2px solid #14573a;border-bottom:2px solid #14573a;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.meal[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.mk{flex:none;width:100%;font-size:12px;color:#5d6b62;text-transform:uppercase;letter-spacing:.04em}
+.meal summary b{display:inline;margin:0;font-size:16px}
+.meal summary em{font-style:normal;font-size:12px;background:#fff4d6;border-radius:8px;padding:2px 8px;color:#6b5200}
+.rec{padding:4px 0 12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chips span{font-size:12px;background:#e2f2e8;color:#0f3f2b;border-radius:8px;padding:3px 8px;font-weight:600}
+.rec h4{font-size:14px;margin:12px 0 6px;color:#14573a}.rec ul,.rec ol{padding-left:20px}.rec li{margin-bottom:6px;line-height:1.4;font-size:14px}
 </style>
 </head>
 <body>
@@ -129,6 +140,55 @@ fuerte:[
 ["Nuggets de pollo con papas a la francesa",{nuggets:150,papafr:150},[...H,...F]],
 ["Pechuga gratinada con queso y papa",{pechugaf:150,queso:60,papa:250},[...H,...F]],
 ["Salmón a la plancha con arroz y ensalada",{salmon:120,arroz:80,tomate:80,limon:20},[...F,...H]]]};
+const NM={pollo:"pechuga de pollo",tilapia:"filete de tilapia",atun:"atún en agua",huevo:"huevo",leche:"leche",queso:"queso mozzarella",arroz:"arroz",lenteja:"lentejas",papa:"papa",tomate:"tomate",cebolla:"cebolla cabezona",platano:"plátano",banano:"banano",manzana:"manzana",limon:"limón",salmon:"salmón",camaron:"camarones",pechugaf:"pechuga en filetes",milanesa:"milanesa de pollo",nuggets:"nuggets de pollo",papafr:"papas a la francesa",crema:"crema de leche",arandano:"arándanos"};
+const ARROZ="Lave el arroz y póngalo en una olla con el doble de agua que de arroz y una pizca de sal. Cuando hierva, tape y baje el fuego al mínimo 18 minutos. Apague y déjelo tapado 5 minutos más.";
+const T={
+"Huevos pericos":[15,["Pique el tomate y la cebolla en cuadritos pequeños.","Caliente una sartén con un poco de aceite o mantequilla y sofría la cebolla y el tomate 3 minutos con una pizca de sal.","Bata los huevos aparte y échelos a la sartén.","Revuelva a fuego bajo 2 a 3 minutos hasta que cuajen.","Sirva caliente."]],
+"Leche, queso y banano":[5,["Caliente la leche en la estufa o 1 a 2 minutos en el microondas, sin dejar que hierva.","Corte el queso en tajadas o trozos.","Pele el banano y pártalo.","Sirva todo junto."]],
+"Huevo cocido y banano":[15,["Ponga los huevos en una olla con agua fría que los cubra.","Cuando el agua hierva, cuente 10 minutos a fuego medio.","Pase los huevos a agua fría 2 minutos y pélelos.","Sirva con el banano."]],
+"Plátano con queso":[20,["Pele el plátano y córtelo en rodajas gruesas.","Dórelo en una sartén con poco aceite, 4 a 5 minutos por lado. En horno a 200 °C tarda unos 20 minutos, volteándolo a la mitad.","Ponga el queso en tajadas encima y deje 1 minuto más hasta que se derrita."]],
+"Huevos con papa":[30,["Pele la papa y córtela en cuadritos pequeños.","Cocínela en una sartén con poco aceite y tapada, 12 a 15 minutos, moviendo de vez en cuando, hasta que esté blanda.","Bata los huevos con sal y échelos sobre la papa.","Cocine 3 minutos, moviendo, hasta que cuajen."]],
+"Banano y manzana":[5,["Lave la manzana y quítele el centro.","Pique la manzana y el banano en trozos.","Mezcle y sirva enseguida para que no se oscurezca."]],
+"Huevos revueltos con queso, fruta y leche":[15,["Bata los huevos con una pizca de sal.","Cocínelos en una sartén con poco aceite a fuego bajo, revolviendo 2 a 3 minutos.","Agregue el queso picado al final y apague cuando se derrita.","Lave y pique la manzana.","Caliente la leche y sirva todo junto."]],
+"Omelette de queso con arándanos y leche":[15,["Bata los huevos con una pizca de sal.","Viértalos en una sartén caliente con poco aceite, tape y cocine 2 a 3 minutos a fuego bajo.","Ponga el queso en una mitad y doble la otra encima.","Cocine 1 minuto más.","Sirva con los arándanos lavados y la leche."]],
+"Huevos con papa y queso":[30,["Pele la papa y córtela en cuadritos pequeños.","Cocínela en una sartén con poco aceite y tapada, 12 a 15 minutos, moviendo de vez en cuando, hasta que esté blanda.","Bata los huevos con sal y échelos sobre la papa.","Cuando empiecen a cuajar, ponga el queso encima y tape 2 minutos hasta que se derrita."]],
+"Plátano con queso y crema de leche":[20,["Pele el plátano y córtelo en rodajas gruesas.","Dórelo en una sartén con poco aceite, 4 a 5 minutos por lado.","Ponga el queso encima y deje 1 minuto hasta que se derrita.","Sirva con la crema de leche por encima."]],
+"Pollo con arroz y ensalada":[45,[ARROZ,"Sazone el pollo con sal y pimienta. Si es grueso, ábralo por la mitad para que se cocine parejo.","Dórelo en una sartén con poco aceite, 6 a 7 minutos por lado, hasta que por dentro no quede rosado.","Corte el tomate y la cebolla en rodajas finas y aderece con sal y unas gotas de limón.","Sirva el pollo con el arroz y la ensalada."]],
+"Lentejas con arroz":[50,["Lave las lentejas. Póngalas en una olla con agua que las cubra por tres dedos y cocine a fuego medio 30 a 35 minutos (en olla a presión, 15 a 20).","Sofría aparte la cebolla y el tomate picados con poco aceite 4 minutos y agréguelos a las lentejas.","Cocine 10 minutos más y sale al final.",ARROZ,"Sirva las lentejas con el arroz."]],
+"Arroz con atún":[30,[ARROZ,"Pique la cebolla y el tomate y sofríalos con poco aceite 4 minutos.","Escurra el atún, agréguelo al sofrito y caliente 2 minutos.","Mezcle con el arroz y sirva."]],
+"Sopa de pollo con papa":[50,["Ponga el pollo en una olla con agua hirviendo, sal y la cebolla picada. Cocine 20 minutos.","Agregue la papa y el plátano en trozos.","Cocine 20 minutos más, hasta que la papa esté blanda.","Saque el pollo, desmenúcelo y devuélvalo a la olla.","Pruebe la sal y sirva caliente."]],
+"Tortilla de papa":[35,["Pele la papa y córtela en láminas delgadas. Pique la cebolla fina.","Cocínelas en una sartén con aceite, tapadas, 12 a 15 minutos, hasta que estén blandas.","Bata los huevos con sal y mézclelos con la papa.","Vuelva a la sartén y cocine 4 minutos por lado, hasta que cuaje."]],
+"Tilapia con arroz y patacón":[50,[ARROZ,"Si la tilapia está congelada, descongélela antes en la nevera. Sazónela con sal y limón.","Dórela en una sartén con poco aceite, 3 a 4 minutos por lado.","Patacón: pele el plátano verde, córtelo en trozos gruesos y fríalo 3 minutos. Aplaste cada trozo y fría 2 minutos más hasta que dore. Ponga sal.","Sirva todo junto."]],
+"Pollo con papa al horno":[60,["Caliente el horno a 200 °C.","Pele la papa, córtela en trozos y sazone la papa y el pollo con sal y limón.","Póngalos en una bandeja con un poco de aceite.","Hornee 40 a 45 minutos, volteando a la mitad, hasta que la papa esté dorada y el pollo no quede rosado por dentro."]],
+"Papa con atún y tomate":[30,["Cocine la papa entera: 20 minutos en agua hirviendo o 6 a 8 minutos en microondas, pinchada con tenedor.","Pique el tomate y escurra el atún.","Mezcle el atún con el tomate y una pizca de sal.","Abra la papa por la mitad y sirva con la mezcla encima."]],
+"Papa con queso y tomate":[30,["Cocine la papa entera: 20 minutos en agua hirviendo o 6 a 8 minutos en microondas, pinchada con tenedor.","Ábrala por la mitad y ponga el queso encima.","Métala 5 minutos al horno o 30 segundos al microondas hasta que el queso se derrita.","Sirva con el tomate en rodajas y una pizca de sal."]],
+"Ensalada de atún y banano":[10,["Pique el tomate y la cebolla en cuadritos.","Escurra el atún y mézclelo con el tomate y la cebolla. Ponga sal al gusto.","Sirva con el banano al lado."]],
+"Salmón al horno con papa":[45,["Caliente el horno a 200 °C. Si el salmón está congelado, descongélelo antes en la nevera.","Pele la papa, córtela en trozos, póngale sal y un poco de aceite y hornee 25 minutos.","Sazone el salmón con sal y limón, póngalo en la bandeja y hornee 12 a 15 minutos más, hasta que se desmenuce con un tenedor.","Sirva con la papa."]],
+"Arroz con camarones":[35,[ARROZ,"Pique la cebolla y el tomate y sofríalos con poco aceite 4 minutos.","Los camarones vienen precocidos. Descongélelos en la nevera, agréguelos al sofrito y caliente solo 2 minutos para que no se endurezcan.","Mezcle con el arroz y sirva."]],
+"Pechuga a la plancha con papa":[45,["Pele la papa, córtela en trozos y cocínela en agua con sal 15 a 20 minutos, hasta que esté blanda.","Sazone los filetes de pechuga con sal y pimienta.","Cocínelos en una sartén caliente con poco aceite, 4 a 5 minutos por lado, hasta que no queden rosados.","Corte el tomate en rodajas con una pizca de sal y sirva todo junto."]],
+"Milanesa de pollo con arroz y ensalada":[35,[ARROZ,"Cocine la milanesa según el empaque. En sartén con poco aceite son 4 a 5 minutos por lado; en horno a 200 °C, unos 20 minutos.","Corte el tomate y la cebolla en rodajas finas y aderece con sal.","Sirva la milanesa con el arroz y la ensalada."]],
+"Nuggets de pollo con papas a la francesa":[30,["Caliente el horno a 200 °C.","Ponga las papas a la francesa en una bandeja y hornee 20 a 25 minutos, volteándolas a la mitad.","Agregue los nuggets los últimos 15 a 18 minutos, o siga el tiempo del empaque.","Sirva cuando estén dorados y calientes por dentro."]],
+"Pechuga gratinada con queso y papa":[60,["Caliente el horno a 200 °C.","Pele la papa, córtela en trozos y póngala en una bandeja con sal y poco aceite. Hornee 25 minutos.","Sazone los filetes de pechuga con sal y dórelos en una sartén 4 minutos por lado.","Páselos a la bandeja con la papa, cúbralos con queso y hornee 8 a 10 minutos, hasta que gratine y el pollo no esté rosado por dentro."]],
+"Salmón a la plancha con arroz y ensalada":[40,[ARROZ,"Si el salmón está congelado, descongélelo antes en la nevera. Sazónelo con sal y limón.","Póngalo en una sartén caliente con poco aceite, con la piel hacia abajo, 4 a 5 minutos por lado, hasta que se desmenuce con un tenedor.","Corte el tomate en rodajas con una pizca de sal.","Sirva con el arroz y la ensalada."]]};
+function line(k,q){const n=Math.max(1,Math.ceil(q-1e-9));
+ if(k==="huevo")return n+(n>1?" huevos":" huevo");
+ if(k==="banano")return n+(n>1?" bananos":" banano");
+ const v=Math.max(5,Math.round(q/5)*5),u=k==="leche"?"ml":"g";
+ return (v>=1000?(v/1000).toFixed(1).replace(".",",")+" kg":v+" "+u)+" de "+NM[k]}
+function meal(s,p){
+ if(!s.r)return el("p",s.m+": sin opción con lo que marcó");
+ const rec=T[s.r[0]]||[20,["Prepare los ingredientes y cocínelos hasta que estén listos."]];
+ const d=el("details",null,"meal"),sm=el("summary");
+ sm.append(el("span",s.m,"mk"),el("b",s.r[0]),el("em",rec[0]+" min"));
+ const body=el("div",null,"rec"),chips=el("p",null,"chips");
+ chips.append(el("span","Tiempo: "+rec[0]+" min"),el("span","Porciones: "+p.people));
+ body.append(chips,el("h4","Ingredientes"));
+ const ing=el("ul");Object.entries(s.r[1]).forEach(([k,q])=>ing.append(el("li",line(k,q*p.portions))));
+ ing.append(el("li","Sal, pimienta y aceite al gusto"));
+ const st=el("ol");rec[1].forEach(t=>st.append(el("li",t)));
+ body.append(ing,el("h4","Paso a paso"),st);d.append(sm,body);
+ d.addEventListener("toggle",()=>{if(d.open)track("receta_abierta",{receta:s.r[0]})});
+ return d}
 const NO={Pescado:["atun","tilapia","salmon","camaron"],"Lácteos":["leche","queso","crema"],Huevo:["huevo"],Pollo:["pollo","pechugaf","milanesa","nuggets"]};
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg"};
@@ -210,7 +270,7 @@ function plan(){
   pool.forEach(k=>{if(cart({...extra,[k]:(extra[k]||0)+1}).total<=target){extra[k]=(extra[k]||0)+1;add=true}});
   if(!add)break}
  c=cart(extra);
- return{slots,max,changed,upgraded,extras:Object.keys(extra).length>0,...c};
+ return{slots,max,changed,upgraded,portions,people:g.a+g.n0+g.n1+g.n2+g.n3,extras:Object.keys(extra).length>0,...c};
 }
 function result(){
  const p=plan(),d1=A.tienda==="D1";app.innerHTML="";track("menu_visto",{tienda:A.tienda,presupuesto:A.plata,gasto:Math.round(p.total)});
@@ -219,9 +279,9 @@ function result(){
  app.append(t);if(p.changed)app.append(el("p","Cambiamos algunos platos para acercarnos a su presupuesto.","muted"));
  if(p.upgraded)app.append(el("p","Usamos platos con mejores ingredientes para aprovechar su presupuesto.","muted"));
  if(p.extras)app.append(el("p","Agregamos extras (fruta, leche, queso y más) para completar su presupuesto.","muted"));
- app.append(el("h3","Menú de la semana"));
+ app.append(el("h3","Menú de la semana"),el("p","Toque un plato para ver cómo prepararlo.","muted"));
  let box,last;p.slots.forEach(s=>{if(s.d!==last){box=el("div",null,"day");box.append(el("b",s.d));app.append(box);last=s.d}
-  box.append(el("p",s.m+": "+(s.r?s.r[0]:"sin opción con lo que marcó")))});
+  box.append(meal(s,p))});
  app.append(el("h3","Lista de mercado"));
  p.items.forEach(([n,q,v])=>{const r=el("div",null,"row");r.append(el("span",q+" × "+n),el("span",d1?money(v):""));app.append(r)});
  app.append(el("p","No incluye condimentos ni especias. Los precios son de la página de D1, diciembre de 2026, y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
