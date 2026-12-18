@@ -37,6 +37,8 @@ button,.btn{font:inherit;cursor:pointer;border-radius:14px;border:2px solid #d5d
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;margin:0;padding:12px 8px;font-size:15px;line-height:1.2}
 .tile .ti{display:flex;align-items:center;justify-content:center;height:52px;font-size:40px;line-height:1;color:#14573a}
 .tile .ti svg{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cmp{background:#fff8e1;border:1px solid #f0d98a;border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.cmp .r2{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .tile.soon{opacity:.45;filter:grayscale(1);cursor:not-allowed}
 .tile small{font-size:12px;font-weight:700;color:#5b6b63}
 .tile .ti img{max-height:52px;max-width:100%;object-fit:contain}
@@ -539,7 +541,7 @@ function plan(){
   Object.entries(ml).forEach(([d,v])=>{const k=DK[d],n=Math.ceil(v/((A.tienda==="Olímpica"&&d==="Limonada"?2500:DV[d])||P[k][2])-1e-9);units[k]=k==="pulpa"?Math.max(units[k]||0,n):(units[k]||0)+n;if(DX[d]){const [k2,per]=DX[d];units[k2]=(units[k2]||0)+Math.ceil(v/per-1e-9)}});
   Object.entries(extra||{}).forEach(([k,n])=>units[k]=(units[k]||0)+n);
   const items=Object.entries(units).map(([k,n])=>[priced()?P[k][0]:G[k],n,n*P[k][1]]).filter(x=>!(priced()&&x[2]===0));
-  return{items,total:items.reduce((a,x)=>a+x[2],0)}};
+  return{items,units,total:items.reduce((a,x)=>a+x[2],0)}};
  let c=cart(),changed=false,upgraded=false,drinksCut=false;
      const fit=(lv)=>{for(let n=0;n<250&&c.total>max;n++){let best=null;
     const use={};slots.forEach(x=>x.r&&(use[x.r[0]]=(use[x.r[0]]||0)+1));
@@ -569,6 +571,14 @@ const target=max*.97;
  return{slots,max,changed,upgraded,trimmed,drinksCut,sugarCut,portions,people:g.a+g.n0+g.n1+g.n2+g.n3,extras:Object.keys(extra).length>0,...c};
 }
 const PNOTE=()=>A.tienda==="Olímpica"?"Los precios son de la página de Olímpica para Barranquilla, "+CAT.fechaO+", y pueden cambiar. Las carnes y verduras sueltas se cobran por peso: calculamos cada 500 g.":(A.tienda==="D1"?"Los precios son de la página de D1, "+CAT.fecha+", y pueden cambiar.":"Los precios de referencia son de D1, "+CAT.fecha+", y pueden cambiar.");
+function compare(p){
+ const here=A.tienda,oth=here==="D1"?"Olímpica":"D1",O=CAT.Olimpica;
+ if(!(here==="D1"||here==="Olímpica")||!O||!p.units)return null;
+ const src=n=>n==="D1"?CAT.D1:CAT.Olimpica,a=src(here),b=src(oth),rows=[];let save=0,cheaper=0;
+ Object.entries(p.units).forEach(([k,u])=>{const x=a[k],y=b[k];if(!x||!y||!x.s||!y.s||!x.p||!y.p||(x.s>=50)!==(y.s>=50))return;
+  const mine=u*x.p,other=u*x.s*(y.p/y.s);cheaper++;
+  if(other<mine*0.92&&mine-other>=300){rows.push({n:x.n,dif:mine-other,mine,other});save+=mine-other}});
+ rows.sort((m,n)=>n.dif-m.dif);return{oth,here,rows:rows.slice(0,5),save,n:rows.length}}
 function result(){
  const p=plan(),d1=priced();app.innerHTML="";track("menu_visto",{tienda:A.tienda,presupuesto:A.plata,gasto:Math.round(p.total)});
  const t=el("div",null,"total");t.append(el("span",d1?"Su mercado en "+A.tienda+" cuesta aproximadamente":"Todavía no tenemos precios de "+A.tienda+". Como referencia, en D1 costaría"),el("b",money(p.total)),
@@ -593,6 +603,12 @@ function result(){
  if(p.changed)app.append(el("p","Cambiamos algunos platos para acercarnos a su presupuesto.","muted"));
  if(p.upgraded)app.append(el("p","Usamos platos con mejores ingredientes para aprovechar su presupuesto.","muted"));
  if(p.extras)app.append(el("p","Agregamos extras (fruta, leche, queso y más) para completar su presupuesto.","muted"));
+ {const c=compare(p);
+  if(c&&c.save>=2000){const b=el("div",null,"cmp");b.append(el("b","Compare precios: ahorre comprando en "+c.oth));
+   c.rows.forEach(r=>{const w=el("div",null,"r2");w.append(el("span",r.n),el("span","aprox. "+money(r.other)+" en "+c.oth+" (aquí "+money(r.mine)+")"));b.append(w)});
+   b.append(el("span","Comprando estos "+c.n+" productos en "+c.oth+" se ahorraría unos "+money(c.save)+", según los precios de cada página. Calculado por peso o cantidad, sin contar el transporte."));
+   app.append(b);track("comparacion_vista",{tienda:c.here,ahorro:Math.round(c.save)})}
+  else if(c)app.append(el("p","Comparamos con "+c.oth+" y los precios de esta lista están parecidos. No vale la pena cambiar de tienda.","muted"))}
  app.append(el("h3","Menú de la semana"),el("p","Toque un plato para ver cómo prepararlo.","muted"));
  let box,last;p.slots.forEach(s=>{if(s.d!==last){box=el("div",null,"day");box.append(el("b",s.d));app.append(box);last=s.d}
   box.append(meal(s,p))});
