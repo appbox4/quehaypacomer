@@ -89,5 +89,79 @@ window.CAT={
 "arepaqueso":{"n":"Arepa con Queso Masmaí 5 und","p":3250,"s":5,"t":"carbo lacteo","g":"Arepas con queso x5","r":"arepa con queso","u":["arepa con queso","arepas con queso"]},
 "arepayuca":{"n":"Arepa de Yuca Masmaí 4 und 240 g","p":4350,"s":4,"t":"carbo","g":"Arepas de yuca x4","r":"arepa de yuca","u":["arepa de yuca","arepas de yuca"]},
 "panperro":{"n":"Pan Perro 6 und","p":3750,"s":6,"t":"gluten carbo","g":"Pan para perro caliente x6","r":"pan de perro","u":["pan de perro","panes de perro"]}
+},
+/* Precios de Olímpica (olimpica.com, Barranquilla, 17 de diciembre de 2026).
+   Carnes y verduras sueltas: precio por 500 g (la mitad del precio por kilo que aparece en el comentario de cada línea).
+   Los productos de D1 que no aparecen aquí no se usan cuando la persona escoge Olímpica. */
+"fechaO":"17 de diciembre de 2026",
+"Olimpica":{
+"pollo":{"n":"Pechuga de pollo fresca Olímpica 500 g","p":12600,"s":500},  /* 25.200 el kilo */
+"tilapia":{"n":"Filete de tilapia Medalla de Oro 500 g","p":16990,"s":500},
+"atun":{"n":"Atún Zenú lomo en agua 160 g","p":6112,"s":160},  /* oferta, antes 8.150 */
+"huevo":{"n":"Huevos Acondesa tipo A x30","p":17490,"s":30},  /* 583 cada uno */
+"leche":{"n":"Leche entera Colanta bolsa 1 L","p":4400,"s":1000},
+"queso":{"n":"Queso mozzarella tajado Medalla de Oro 500 g","p":12790,"s":500},  /* 25.580 el kilo */
+"arroz":{"n":"Arroz Diana 500 g","p":2150,"s":500},
+"lenteja":{"n":"Lenteja Olímpica 500 g","p":1950,"s":500},
+"papa":{"n":"Papa R12 sin lavar 1 kg","p":2500,"s":1000},
+"tomate":{"n":"Tomate La Económica 500 g","p":3490,"s":500},  /* 6.980 el kilo */
+"cebolla":{"n":"Cebolla cabezona roja 500 g","p":3725,"s":500},  /* 7.450 el kilo */
+"platano":{"n":"Plátano verde 500 g","p":2700,"s":500},  /* 5.400 el kilo */
+"banano":{"n":"Banano maduro (unidad)","p":450,"s":1},  /* 3.750 el kilo, unos 120 g cada uno */
+"manzana":{"n":"Manzana importada Olímpica 500 g","p":4820,"s":500},  /* 9.640 el kilo */
+"limon":{"n":"Limón Tahití 500 g","p":4550,"s":500},  /* 9.100 el kilo */
+"salmon":{"n":"Salmón coho, 3 porciones, Medalla de Oro 450 g","p":34990,"s":450},
+"camaron":{"n":"Camarón precocido Vitama 300 g","p":23373,"s":300},  /* oferta, antes 29.216 */
+"pechugaf":{"n":"Filete de pechuga de pollo Mercapollo 500 g","p":14950,"s":500},  /* 29.900 el kilo */
+"crema":{"n":"Crema de leche Alquería 180 g","p":4130,"s":180},  /* oferta, antes 5.900 */
+"arandano":{"n":"Arándano La Giralda 125 g","p":7079,"s":125},  /* oferta, antes 8.600 */
+"aceite":{"n":"Aceite Medalla de Oro mezcla 3 L","p":19490,"s":3000},
+"sal":{"n":"Sal Refisal 1 kg","p":2990,"s":1000},
+"jnaranja":{"n":"Jugo de naranja natural Colanta 500 ml","p":4900,"s":500},
+"pulpa":{"n":"Mora congelada Hacienda La Giralda 500 g","p":9900,"s":2000},  /* rinde unos 2 litros */
+"gaseosa":{"n":"Coca-Cola original 1,5 L","p":5352,"s":1500},  /* oferta, antes 6.690 */
+"agua":{"n":"Agua de la casa","p":0,"s":5000},  /* no se compra */
+"res":{"n":"Carne molida de res especial 500 g","p":15490,"s":500},  /* 30.980 el kilo */
+"lomo":{"n":"Lomo de cerdo congelado 500 g","p":11790,"s":500},  /* 23.580 el kilo */
+"muslo":{"n":"Entremuslo de pollo Bucanero 850 g","p":8490,"s":850},
+"pasta":{"n":"Espagueti La Muñeca 1 kg","p":6300,"s":1000},
+"frijol":{"n":"Fríjol cargamanto rojo Olímpica 500 g","p":5270,"s":500},  /* oferta, antes 6.200 */
+"garbanzo":{"n":"Garbanzo Olímpica 500 g","p":2507,"s":500},  /* oferta, antes 2.950 */
+"avena":{"n":"Avena en hojuelas Medalla de Oro 400 g","p":2250,"s":400},
+"arepa":{"n":"Arepa blanca Medalla de Oro x10","p":3990,"s":10},
+"pan":{"n":"Pan blanco tajado Bimbo 750 g","p":7890,"s":750},
+"zanahoria":{"n":"Zanahoria 500 g","p":2450,"s":500},  /* 4.900 el kilo */
+"brocoli":{"n":"Brócoli 500 g","p":6990,"s":500},  /* 13.980 el kilo */
+"pimenton":{"n":"Pimentón rojo (unidad, unos 150 g)","p":1800,"s":150},  /* 11.980 el kilo */
+"pepino":{"n":"Pepino cohombro (unidad, unos 250 g)","p":1600,"s":250},  /* 6.400 el kilo */
+"aguacate":{"n":"Aguacate económico (unidad, unos 330 g)","p":7980,"s":330},
+"mazorca":{"n":"Mazorca La Giralda (unidad, unos 300 g)","p":4710,"s":300},  /* 15.700 el kilo */
+"champinon":{"n":"Champiñón tajado La Giralda 250 g","p":13200,"s":250},
+"lechedl":{"n":"Leche deslactosada Alpina 1 L","p":8700,"s":1000},
+"espinaca":{"n":"Espinaca baby La Giralda 250 g","p":13900,"s":250},
+"lechuga":{"n":"Lechuga crespa hidropónica La Giralda 180 g","p":5750,"s":180},
+"mango":{"n":"Mango Tommy (unidad, unos 350 g)","p":3820,"s":350},  /* 10.900 el kilo */
+"uva":{"n":"Uva verde sin semilla 400 g","p":12000,"s":400},  /* 30.000 el kilo */
+"papamini":{"n":"Papa criolla 500 g","p":6400,"s":500},  /* 12.800 el kilo */
+"cerdopulpa":{"n":"Pulpa de cerdo 500 g","p":11700,"s":500},  /* 23.400 el kilo */
+"chicharron":{"n":"Chicharrón de cerdo 500 g","p":13800,"s":500},  /* 27.600 el kilo */
+"costilla":{"n":"Costilla de cerdo sin piel 500 g","p":12990,"s":500},  /* 25.980 el kilo */
+"alitas":{"n":"Alitas de pollo frescas 500 g","p":7600,"s":500},  /* 15.200 el kilo */
+"pollosurt":{"n":"Pollo entero Avicampo congelado 500 g","p":3945,"s":500},  /* 7.890 el kilo */
+"salchicha":{"n":"Salchicha Cunit manguera 500 g","p":7650,"s":500},
+"jamon":{"n":"Jamón de cerdo Olímpica 400 g","p":11690,"s":400},
+"tocineta":{"n":"Tocineta Colanta seleccionada 135 g","p":11650,"s":135},
+"campesino":{"n":"Queso campesino Colanta 250 g","p":9700,"s":250},
+"mantequilla":{"n":"Mantequilla Colanta sin sal 125 g","p":8800,"s":125},
+"harinamaiz":{"n":"Harina PAN de maíz blanco 1 kg","p":3600,"s":1000},
+"panela":{"n":"Panela Medalla de Oro 980 g","p":7120,"s":980},  /* oferta, antes 8.900 */
+"azucar":{"n":"Azúcar Manuelita 1 kg","p":5400,"s":1000},
+"frijolz":{"n":"Fríjol zaragoza Olímpica 500 g","p":3357,"s":500},  /* oferta, antes 3.950 */
+"caraota":{"n":"Fríjol caraota Olímpica 500 g","p":2847,"s":500},  /* oferta, antes 3.350 */
+"granola":{"n":"Granola Toning Econopack 1 kg","p":16150,"s":1000},  /* oferta, antes 19.000 */
+"chocolate":{"n":"Chocolate de mesa Medalla de Oro 500 g","p":7590,"s":500},
+"arepachocolo":{"n":"Arepa de chócolo Sary x4","p":8900,"s":4},
+"arepaqueso":{"n":"Arepa con queso Sary extradelgada x10","p":15886,"s":10},  /* oferta, antes 18.690 */
+"arepayuca":{"n":"Arepa de yuca JoyFuds x5","p":17200,"s":5}
 }
 };

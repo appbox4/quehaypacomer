@@ -93,6 +93,12 @@ footer .btn{margin:16px 0}footer small{display:block;font-size:11px;color:#9dbca
 <script>
 const C=CAT.D1,P={},G={},NM={},UN={};
 Object.keys(C).forEach(k=>{const c=C[k];P[k]=[c.n,c.p,c.s];G[k]=c.g;NM[k]=c.r;if(c.u)UN[k]=c.u});
+let NA=new Set();
+const priced=()=>A.tienda==="D1"||(A.tienda==="Olímpica"&&!!CAT.Olimpica);
+const HIDEO=["Jugo de mandarina","Jugo de mango","Jugo de guanábana"];
+const hid=x=>A.tienda==="Olímpica"&&HIDEO.includes(x);
+function useStore(){const O=A.tienda==="Olímpica"&&CAT.Olimpica;NA=new Set();
+ Object.keys(C).forEach(k=>{const c=C[k],o=O&&O[k];if(O&&!o)NA.add(k);P[k]=o?[o.n,o.p,o.s]:[c.n,c.p,c.s]})}
 const tg=t=>Object.keys(C).filter(k=>(C[k].t||"").split(" ").includes(t));
 const F=["Estufa","Fogón de leña","Olla a presión"],H=["Horno","Freidora de aire"],M=["Microondas"];
 const R={
@@ -251,6 +257,8 @@ fuerte:[
 ["Ensalada de aguacate, pepino y champiñones",{aguacate:110,pepino:80,champinon:60,tomate:60},null]]};
 const DK={"Jugo de naranja":"jnaranja","Jugo de mandarina":"jmandarina","Jugo de mora":"pulpa","Jugo de mango":"pulpa","Jugo de guanábana":"pulpa","Limonada":"limon","Agua de panela":"panela","Gaseosa":"gaseosa","Agua":"agua"};
 const DV={"Agua de panela":8000,"Limonada":5000},DX={"Limonada":["panela",12000]};
+const TIPO={"Jugo de mora":"Licue unos 170 g de mora congelada (un tercio de la bolsa) con 600 ml de agua y endulce al gusto."};
+const tipOf=d=>(A.tienda==="Olímpica"&&TIPO[d])||TIP[d];
 const TIP={"Limonada":"Exprima 3 limones en 1 litro de agua, cuele y endulce con panela (unos 80 g por litro).","Agua de panela":"Disuelva unos 125 g de panela en 1 litro de agua caliente. Sirva fría o caliente.","Jugo de mora":"Licue 1 sobre de pulpa de mora (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de mango":"Licue 1 sobre de pulpa de mango (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de guanábana":"Licue 1 sobre de pulpa de guanábana (descongelada) con 600 ml de agua y endulce al gusto."};
 const ARROZ="Lave el arroz y póngalo en una olla con el doble de agua que de arroz y una pizca de sal. Cuando hierva, tape y baje el fuego al mínimo 18 minutos. Apague y déjelo tapado 5 minutos más.";
 const PASTA="Cocine la pasta en abundante agua hirviendo con sal, 9 a 11 minutos, hasta que esté suave pero firme. Escúrrala.";
@@ -426,7 +434,7 @@ function meal(s,p){
  const ing=el("ul");Object.entries(s.r[1]).forEach(([k,q])=>ing.append(el("li",line(k,q*p.portions))));
  ing.append(el("li","Sal, pimienta y aceite al gusto"));
  const st=el("ol");rec[1].forEach(t=>st.append(el("li",t)));
- body.append(ing,el("h4","Paso a paso"),st);if(s.drink)body.append(el("h4","Para tomar"),el("p",s.drink+": 1 vaso (250 ml) por persona. "+(lowSugar()?(TIP[s.drink]||"Listo para tomar.").replace(" y endulce al gusto",", sin azúcar"):(TIP[s.drink]||"Listo para tomar.")),"tip"));d.append(sm,body);
+ body.append(ing,el("h4","Paso a paso"),st);if(s.drink)body.append(el("h4","Para tomar"),el("p",s.drink+": 1 vaso (250 ml) por persona. "+(lowSugar()?(tipOf(s.drink)||"Listo para tomar.").replace(" y endulce al gusto",", sin azúcar"):(tipOf(s.drink)||"Listo para tomar.")),"tip"));d.append(sm,body);
  d.addEventListener("toggle",()=>{if(d.open)track("receta_abierta",{receta:s.r[0]})});
  return d}
 const NO={Pescado:[...tg("pescado"),...tg("marisco")],"Lácteos":tg("lacteo"),Huevo:tg("huevo"),Pollo:tg("pollo"),Res:tg("res"),Cerdo:tg("cerdo"),"Lentejas y fríjoles":tg("legumbre")};
@@ -444,6 +452,7 @@ function bannedList(){const b=new Set(),d=A.dieta||[],al=A.alergias||[],add=l=>l
  if(al.includes("Huevo"))add(FL.egg);
  if(al.includes("Pescado"))add(FL.fish);
  if(al.includes("Mariscos"))add(FL.shell);
+ add([...NA]);
  return [...b]}
 const lowSugar=()=>(A.dieta||[]).includes("Baja en azúcar");
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -480,19 +489,19 @@ function home(){
  const go=el("button","Empezar gratis","go");go.style.marginTop="12px";go.onclick=()=>{track("empezar_cuestionario");i=0;ask();scrollTo(0,0)};app.append(go);
 }
 function ask(){
- const q=Q[i];app.innerHTML="";
+ const q=Q[i],OP=q.k==="bebidas"?q.o.filter(x=>!hid(x)):q.o;app.innerHTML="";
  const bar=el("div",null,"bar"),f=el("i");f.style.width=(i+1)/Q.length*100+"%";bar.append(f);
  app.append(bar,el("h2",q.t));
  const err=el("p","","err");
  if(q.n)q.n.forEach(([k,l])=>{const r=el("div",null,"step"),c=el("div"),v=el("b",A.gente[k]);
   const mk=(s,d)=>{const b=el("button",s);b.setAttribute("aria-label",(d>0?"Más ":"Menos ")+l);b.onclick=()=>{A.gente[k]=Math.max(0,Math.min(12,A.gente[k]+d));v.textContent=A.gente[k];err.textContent=""};return b};
   c.append(mk("−",-1),v,mk("+",1));r.append(el("span",l),c);app.append(r)});
- else{const tw=q.tiles?el("div",null,"tiles"):null;q.o.forEach(o=>{const b=q.tiles?tile(q,o):el("button",o);
+ else{const tw=q.tiles?el("div",null,"tiles"):null;OP.forEach(o=>{const b=q.tiles?tile(q,o):el("button",o);
   const on=()=>q.m?(A[q.k]||[]).includes(o):A[q.k]===o;
   b.setAttribute("aria-pressed",on());
   b.onclick=()=>{if(q.m){let s=A[q.k]||[];s=s.includes(o)?s.filter(x=>x!==o):[...s,o];
     const X={no:"Comemos de todo",bebidas:"Sin bebidas",dieta:NODIET,alergias:NOALER}[q.k];if(X)s=o===X?s.filter(x=>x===o):s.filter(x=>x!==X);A[q.k]=s}else A[q.k]=o;
-    [...app.querySelectorAll("button[aria-pressed]")].forEach((x,j)=>x.setAttribute("aria-pressed",q.m?(A[q.k]||[]).includes(q.o[j]):A[q.k]===q.o[j]));err.textContent=""};
+    [...app.querySelectorAll("button[aria-pressed]")].forEach((x,j)=>x.setAttribute("aria-pressed",q.m?(A[q.k]||[]).includes(OP[j]):A[q.k]===OP[j]));err.textContent=""};
   (tw||app).append(b)});if(tw)app.append(tw)}
  app.append(err);
  const go=el("button",i<Q.length-1?"Siguiente":"Ver mi menú","go");
@@ -504,6 +513,7 @@ function ask(){
  const back=el("button","Atrás");back.onclick=()=>{i?(i--,ask()):home()};app.append(back)
 }
 function plan(){
+ useStore();
  const g=A.gente,portions=g.a+.3*g.n0+.5*g.n1+.75*g.n2+g.n3;
  const banned=bannedList(),lac=(A.alergias||[]).includes("Lactosa");
   const adapt=r=>lac&&r[1].leche?[r[0],Object.fromEntries(Object.entries(r[1]).map(([k,q])=>[k==="leche"?"lechedl":k,q])),r[2]]:r;
@@ -513,7 +523,7 @@ function plan(){
  DIAS.filter(d=>A.dias.includes(d)).forEach(d=>["Desayuno","Almuerzo","Comida"].filter(m=>A.comidas.includes(m)).forEach(m=>{
   const t=m==="Desayuno"?"des":"fuerte",list=RR[t].filter(ok);
   slots.push({d,m,t,r:list.length?list[(count[t]++ +SEED*13)%list.length]:null})}));
- const bev0=(A.bebidas||[]).filter(x=>DK[x]);let bev=bev0.filter(x=>!(lowSugar()&&["Gaseosa","Jugo de naranja","Jugo de mandarina","Limonada","Agua de panela"].includes(x)));
+ const bev0=(A.bebidas||[]).filter(x=>DK[x]&&!hid(x)&&!NA.has(DK[x]));let bev=bev0.filter(x=>!(lowSugar()&&["Gaseosa","Jugo de naranja","Jugo de mandarina","Limonada","Agua de panela"].includes(x)));
   const sugarCut=bev0.length>bev.length;if(bev0.length&&!bev.length)bev=["Agua"];let di=0;
  slots.forEach(s=>{s.drink=bev.length&&s.r?bev[di++%bev.length]:null});
  const max=+A.plata.replace(/\D/g,"");
@@ -521,9 +531,9 @@ function plan(){
   const units={};Object.entries(need).forEach(([k,q])=>units[k]=Math.ceil(q/P[k][2]-1e-9));
   if(slots.some(s=>s.r)){units.sal=1;if(max>=200000)units.aceite=1}
   const ml={};slots.forEach(s=>{if(s.drink)ml[s.drink]=(ml[s.drink]||0)+250*portions});
-  Object.entries(ml).forEach(([d,v])=>{const k=DK[d],n=Math.ceil(v/(DV[d]||P[k][2])-1e-9);units[k]=k==="pulpa"?Math.max(units[k]||0,n):(units[k]||0)+n;if(DX[d]){const [k2,per]=DX[d];units[k2]=(units[k2]||0)+Math.ceil(v/per-1e-9)}});
+  Object.entries(ml).forEach(([d,v])=>{const k=DK[d],n=Math.ceil(v/((A.tienda==="Olímpica"&&d==="Limonada"?2500:DV[d])||P[k][2])-1e-9);units[k]=k==="pulpa"?Math.max(units[k]||0,n):(units[k]||0)+n;if(DX[d]){const [k2,per]=DX[d];units[k2]=(units[k2]||0)+Math.ceil(v/per-1e-9)}});
   Object.entries(extra||{}).forEach(([k,n])=>units[k]=(units[k]||0)+n);
-  const items=Object.entries(units).map(([k,n])=>[A.tienda==="D1"?P[k][0]:G[k],n,n*P[k][1]]);
+  const items=Object.entries(units).map(([k,n])=>[priced()?P[k][0]:G[k],n,n*P[k][1]]).filter(x=>!(priced()&&x[2]===0));
   return{items,total:items.reduce((a,x)=>a+x[2],0)}};
  let c=cart(),changed=false,upgraded=false,drinksCut=false;
      const fit=(lv)=>{for(let n=0;n<250&&c.total>max;n++){let best=null;
@@ -546,18 +556,20 @@ const target=max*.97;
    opts.forEach(r=>{if(r===old||(u[r[0]]||0)>=cap)return;s.r=r;const t=cart().total;if(t<=target&&t>bt){best=r;bt=t}});
    s.r=best;if(best!==old){moved=true;upgraded=true}});
   if(!moved)break}
- const pool=["manzana","arandano","mango","uva","aguacate","campesino","granola",lac?"lechedl":"leche","huevo","queso","champinon","brocoli","papafr","nuggets","pechugaf","res","lomo","cerdopulpa","costilla","alitas","salmon","camaron","crema"].filter(k=>!banned.includes(k)),extra={};
+ const pool=["manzana","arandano","mango","uva","aguacate","campesino","granola",lac?"lechedl":"leche","huevo","queso","champinon","brocoli","papafr","nuggets","pechugaf","res","lomo","cerdopulpa","costilla","alitas","salmon","camaron","crema"].filter(k=>!banned.includes(k)&&!(A.tienda==="Olímpica"&&k==="huevo")),extra={};
  if(!trimmed.length&&slots.some(s=>s.r))for(let round=0;round<12;round++){let add=false;
   pool.forEach(k=>{if(cart({...extra,[k]:(extra[k]||0)+1}).total<=target){extra[k]=(extra[k]||0)+1;add=true}});
   if(!add)break}
  c=cart(extra);
  return{slots,max,changed,upgraded,trimmed,drinksCut,sugarCut,portions,people:g.a+g.n0+g.n1+g.n2+g.n3,extras:Object.keys(extra).length>0,...c};
 }
+const PNOTE=()=>A.tienda==="Olímpica"?"Los precios son de la página de Olímpica para Barranquilla, "+CAT.fechaO+", y pueden cambiar. Las carnes y verduras sueltas se cobran por peso: calculamos cada 500 g.":(A.tienda==="D1"?"Los precios son de la página de D1, "+CAT.fecha+", y pueden cambiar.":"Los precios de referencia son de D1, "+CAT.fecha+", y pueden cambiar.");
 function result(){
- const p=plan(),d1=A.tienda==="D1";app.innerHTML="";track("menu_visto",{tienda:A.tienda,presupuesto:A.plata,gasto:Math.round(p.total)});
- const t=el("div",null,"total");t.append(el("span",d1?"Su mercado en D1 cuesta aproximadamente":"Todavía no tenemos precios de "+A.tienda+". Como referencia, en D1 costaría"),el("b",money(p.total)),
+ const p=plan(),d1=priced();app.innerHTML="";track("menu_visto",{tienda:A.tienda,presupuesto:A.plata,gasto:Math.round(p.total)});
+ const t=el("div",null,"total");t.append(el("span",d1?"Su mercado en "+A.tienda+" cuesta aproximadamente":"Todavía no tenemos precios de "+A.tienda+". Como referencia, en D1 costaría"),el("b",money(p.total)),
   el("span",!d1?"En "+A.tienda+" el valor puede ser distinto.":p.total<=p.max?"Le sobran "+money(p.max-p.total)+(p.max-p.total>p.max*.15?". Agregue más días o comidas para aprovecharlo.":""):"Se pasa por "+money(p.total-p.max)+". Pruebe con menos días o comidas."));
  app.append(t);
+ if(A.tienda==="Olímpica")app.append(el("p","Precios de Olímpica para Barranquilla, tomados de su página el "+CAT.fechaO+". En otras ciudades pueden ser distintos.","muted"));
  {const dd=(A.dieta||[]).filter(x=>x!==NODIET),al=(A.alergias||[]).filter(x=>x!==NOALER),nl=p.slots.filter(s=>!s.r).length;
   if(dd.length||al.length||nl){const nb=el("div",null,"sug");nb.append(el("b","Menú adaptado a su familia"));
    if(dd.length)nb.append(el("span","Dieta: "+dd.join(", ").toLowerCase()+"."));
@@ -581,7 +593,7 @@ function result(){
   box.append(meal(s,p))});
  app.append(el("h3","Lista de mercado"));
  p.items.forEach(([n,q,v])=>{const r=el("div",null,"row");r.append(el("span",q+" × "+n),el("span",d1?money(v):""));app.append(r)});
- app.append(el("p","No incluye condimentos ni especias. Las bebidas se calculan con un vaso de 250 ml por persona en cada comida. Los precios son de la página de D1, "+CAT.fecha+", y pueden cambiar. Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
+ app.append(el("p","No incluye condimentos ni especias. Las bebidas se calculan con un vaso de 250 ml por persona en cada comida. "+PNOTE()+" Si hay alergias, revise las etiquetas. Para menores de 2 años, consulte al pediatra. Esta app no pertenece a ninguna de estas tiendas.","muted"));
  const txt="¿Qué hay pa' comer?\n\nLista de mercado ("+A.tienda+"):\n"+p.items.map(([n,q,v])=>"- "+q+" x "+n+(d1?": "+money(v):"")).join("\n")+(d1?"\nTotal: "+money(p.total):"")+"\n\nHaga la suya gratis: "+APP_URL;
  const w=el("a","Enviar lista por WhatsApp","btn go");w.href="https://wa.me/?text="+encodeURIComponent(txt);w.style.marginTop="16px";w.onclick=()=>track("enviar_lista_whatsapp",{tienda:A.tienda});
  const other=el("button","Otro menú con los mismos datos");other.onclick=()=>{SEED++;track("otro_menu");result();scrollTo(0,0)};
