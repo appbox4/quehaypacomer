@@ -155,7 +155,13 @@ des:[
 ["Changua",{leche:250,huevo:1,cebolla:20,pan:40},F],
 ["Omelette de champiñones y queso",{huevo:3,champinon:70,queso:40},F],
 ["Calentado de fríjol con arroz y huevo",{frijolz:60,arroz:60,huevo:1,cebolla:20},F],
-["Fruta con queso",{manzana:150,queso:50},null]],
+["Fruta con queso",{manzana:150,queso:50},null],
+["Avena con fresas y leche",{avena:50,leche:200,fresa:60},[...F,...M]],
+["Batido de fresa, banano y avena",{fresa:80,banano:1,leche:200,avena:30},null],
+["Avena con bebida de almendra y banano",{avena:50,almendra:200,banano:1},[...F,...M]],
+["Naranja, arepa y huevo",{naranja:200,huevo:2,arepa:1},[...F]],
+["Papa criolla con huevo",{papacri:150,huevo:2},[...F]],
+["Granola con fresas y bebida de almendra",{granola:50,almendra:200,fresa:60},null]],
 fuerte:[
 ["Pollo con arroz y ensalada",{pollo:150,arroz:90,tomate:80,cebolla:30},F],
 ["Fríjoles con arroz y chicharrón",{frijolz:80,arroz:70,chicharron:40,tomate:40,cebolla:30},F],
@@ -258,7 +264,24 @@ fuerte:[
 ["Arepas rellenas de pollo y queso",{arepa:2,pollo:100,queso:40},[...F,...H]],
 ["Pasta con queso y brócoli",{pasta:90,queso:50,brocoli:80},F],
 ["Papa al horno con jamón y queso",{papa:300,jamon:50,queso:50},[...H,...M]],
-["Ensalada de aguacate, pepino y champiñones",{aguacate:110,pepino:80,champinon:60,tomate:60},null]]};
+["Ensalada de aguacate, pepino y champiñones",{aguacate:110,pepino:80,champinon:60,tomate:60},null],
+["Sopa de huesito de cerdo con papa y mazorca",{huesito:150,papa:200,mazorca:100,platano:80,cebolla:30},[...F]],
+["Sudado de menudencias de pollo con papa",{menud:120,papa:250,tomate:60,cebolla:40},[...F]],
+["Arroz con menudencias de pollo",{menud:120,arroz:90,tomate:50,cebolla:30},[...F]],
+["Albóndigas de pollo con arroz",{pollomol:130,arroz:90,tomate:60,cebolla:30},[...F]],
+["Pasta con pollo molido y salsa de tomate",{pollomol:120,pasta:90,salsatomate:40,cebolla:30},[...F]],
+["Basa al horno con papa y limón",{basa:130,papa:250,limon:20},H],
+["Basa a la plancha con arroz y ensalada",{basa:130,arroz:80,tomate:70,limon:20},[...F]],
+["Mojarra frita con arroz y patacón",{mojarra:330,arroz:80,platano:150,limon:20},[...F]],
+["Carne asada con papa y ensalada",{asar:150,papa:250,tomate:60,cebolla:20},[...F,...H]],
+["Sopa de costilla de res con papa y plátano",{costres:150,papa:200,platano:100,cebolla:30},[...F]],
+["Chuleta de cerdo con arroz y ensalada",{chuleta:150,arroz:80,tomate:60,cebolla:20},[...F,...H]],
+["Chuleta de cerdo con papa al horno",{chuleta:150,papa:250,limon:20},H],
+["Hamburguesa de res con papa y ensalada",{hamb:1,papa:250,tomate:50,lechuga:30},[...F,...H]],
+["Churrasco de pollo con arroz y ensalada",{churrasco:150,arroz:90,tomate:70,cebolla:20},[...F,...H]],
+["Churrasco de pollo con papa criolla",{churrasco:150,papacri:200,limon:20},[...F,...H]],
+["Lentejas con huesito de cerdo",{lenteja:70,huesito:100,papa:100,cebolla:30,tomate:40},[...F]],
+["Fríjoles con huesito de cerdo y arroz",{frijolz:80,huesito:100,arroz:60,platano:80},[...F]]]};
 const DK={"Jugo de naranja":"jnaranja","Jugo de mandarina":"jmandarina","Jugo de mora":"pulpa","Jugo de mango":"pulpa","Jugo de guanábana":"pulpa","Limonada":"limon","Agua de panela":"panela","Gaseosa":"gaseosa","Agua":"agua"};
 const DV={"Agua de panela":8000,"Limonada":5000},DX={"Limonada":["panela",12000]};
 const TIPO={"Jugo de mora":"Licue unos 170 g de mora congelada (un tercio de la bolsa) con 600 ml de agua y endulce al gusto."};
@@ -272,6 +295,29 @@ const FRIJOL="Remoje los fríjoles toda la noche. Cocínelos en olla a presión 
 const CARA="Remoje los fríjoles negros toda la noche. Cocínelos en olla a presión 30 a 35 minutos (en olla normal, 1 hora y 15 minutos), con sal al final.";
 const GARB="Remoje los garbanzos toda la noche. Cocínelos en olla a presión 25 minutos (en olla normal, 1 hora y 15 minutos), hasta que estén blandos.";
 const T={
+"Avena con fresas y leche":[10,["Ponga la avena con la leche en una olla a fuego medio y cocine 5 minutos, moviendo, hasta que espese (en microondas, 2 minutos).","Lave las fresas, quíteles las hojas y píquelas.","Sirva la avena caliente con las fresas encima."]],
+"Batido de fresa, banano y avena":[5,["Lave las fresas y quíteles las hojas.","Licue las fresas con el banano, la leche y la avena hasta que quede suave.","Sirva frío en vasos."]],
+"Avena con bebida de almendra y banano":[10,["Ponga la avena con la bebida de almendra en una olla a fuego medio y cocine 5 minutos, moviendo, hasta que espese (en microondas, 2 minutos).","Corte el banano en rodajas.","Sirva la avena caliente con el banano encima."]],
+"Naranja, arepa y huevo":[15,["Caliente la arepa en una sartén 3 minutos por lado.","Fría los huevos con poco aceite y una pizca de sal.","Pele la naranja y sírvala en gajos con la arepa y los huevos."]],
+"Papa criolla con huevo":[25,["Lave la papa criolla y cocínela con cáscara en agua con sal 15 minutos, hasta que esté blanda.","Fría o revuelva los huevos con una pizca de sal.","Sirva las papas con los huevos."]],
+"Granola con fresas y bebida de almendra":[5,["Lave las fresas, quíteles las hojas y píquelas.","Ponga la granola en un plato hondo y agregue la bebida de almendra.","Sirva con las fresas encima."]],
+"Sopa de huesito de cerdo con papa y mazorca":[70,["Ponga los huesitos en una olla con agua, la cebolla picada y sal. Cocine en olla a presión 30 minutos (en olla normal, 1 hora y 15 minutos).","Agregue la papa en trozos, el plátano y la mazorca partida y cocine 20 minutos más.","Pruebe de sal y sirva caliente con su caldo."]],
+"Sudado de menudencias de pollo con papa":[45,["Lave bien las menudencias y cocínelas 15 minutos en agua con sal. Escúrralas.",SOF,"Agregue las menudencias y la papa en trozos con un poco de agua, tape y cocine 20 minutos, hasta que la papa esté blanda."]],
+"Arroz con menudencias de pollo":[40,["Cocine las menudencias 15 minutos en agua con sal, escúrralas y píquelas.",SOF,"Agregue las menudencias y el arroz lavado al sofrito, con el doble de agua que de arroz y sal. Tape y cocine a fuego mínimo 18 minutos."]],
+"Albóndigas de pollo con arroz":[40,["Mezcle el pollo molido con la mitad de la cebolla picada fina, sal y pimienta. Forme bolitas.","Sofría el tomate y el resto de la cebolla 4 minutos, agregue medio vaso de agua y las albóndigas. Tape y cocine 15 minutos.",ARROZ,"Sirva las albóndigas con su salsa sobre el arroz."]],
+"Pasta con pollo molido y salsa de tomate":[30,[PASTA,"Sofría la cebolla picada, agregue el pollo molido con sal y cocine 8 minutos revolviendo.","Agregue la salsa de tomate y cocine 3 minutos más.","Mezcle con la pasta y sirva."]],
+"Basa al horno con papa y limón":[40,["Caliente el horno a 200 °C. Corte la papa en rodajas, póngale sal y poco aceite y hornee 15 minutos.","Ponga las postas de basa sobre la papa con sal, pimienta y limón.","Hornee 15 minutos más, hasta que el pescado se desmenuce fácil."]],
+"Basa a la plancha con arroz y ensalada":[30,[ARROZ,"Seque las postas, póngales sal, pimienta y limón y fríalas en una sartén con poco aceite 4 minutos por lado.","Corte el tomate en rodajas con sal y limón.","Sirva el pescado con el arroz y la ensalada."]],
+"Mojarra frita con arroz y patacón":[50,["Limpie la mojarra, hágale cortes en el lomo y póngale sal, pimienta y limón. Déjela reposar 10 minutos.","Fríala en aceite caliente 6 a 7 minutos por lado, hasta que quede dorada. Escúrrala.","Corte el plátano en trozos gruesos, fríalos 3 minutos, aplástelos y fríalos otros 3 minutos para el patacón.",ARROZ,"Sirva la mojarra con el arroz, el patacón y limón."]],
+"Carne asada con papa y ensalada":[40,[PAPA,"Ponga sal y pimienta a la carne y déjela reposar 10 minutos.","Ásela en una sartén o parrilla bien caliente 4 a 5 minutos por lado, según qué tan cocida la quiera. Déjela reposar 3 minutos.","Pique el tomate y la cebolla para la ensalada y sirva todo junto."]],
+"Sopa de costilla de res con papa y plátano":[80,["Ponga la costilla en una olla con agua, la cebolla y sal. Cocine en olla a presión 40 minutos (en olla normal, 1 hora y 30 minutos).","Agregue la papa y el plátano en trozos y cocine 20 minutos más.","Pruebe de sal y sirva caliente."]],
+"Chuleta de cerdo con arroz y ensalada":[40,[ARROZ,"Ponga sal y pimienta a las chuletas. Fríalas en una sartén con poco aceite 5 a 6 minutos por lado, o hornéelas a 200 °C 25 minutos.","Pique el tomate y la cebolla con sal y limón para la ensalada.","Sirva las chuletas con el arroz y la ensalada."]],
+"Chuleta de cerdo con papa al horno":[50,["Caliente el horno a 200 °C. Corte la papa en gajos con sal y poco aceite y hornee 15 minutos.","Agregue las chuletas con sal, pimienta y limón y hornee 25 minutos, volteando a la mitad.","Sirva caliente."]],
+"Hamburguesa de res con papa y ensalada":[40,["Pele la papa, córtela en bastones y fríala en aceite caliente o hornéela a 200 °C 30 minutos con sal.","Cocine la hamburguesa en una sartén con poco aceite 4 minutos por lado, hasta que esté bien cocida.","Corte el tomate en rodajas y lave la lechuga.","Sirva la hamburguesa con las papas y la ensalada."]],
+"Churrasco de pollo con arroz y ensalada":[40,[ARROZ,"Cocine el churrasco marinado en una sartén con poco aceite 6 a 7 minutos por lado, o en el horno a 200 °C 25 minutos, hasta que no quede rosado por dentro.","Pique el tomate y la cebolla con sal para la ensalada.","Sirva todo junto."]],
+"Churrasco de pollo con papa criolla":[40,["Cocine las papas criollas con cáscara en agua con sal 15 minutos y escúrralas.","Cocine el churrasco en una sartén con poco aceite 6 a 7 minutos por lado, o en el horno a 200 °C 25 minutos.","Sirva el pollo con las papas y limón."]],
+"Lentejas con huesito de cerdo":[60,["Cocine los huesitos en olla a presión con agua y sal 25 minutos (en olla normal, 1 hora).","Agregue las lentejas lavadas, la papa en trozos y el sofrito de cebolla y tomate. Cocine 25 minutos más, hasta que las lentejas estén blandas.","Pruebe de sal y sirva caliente."]],
+"Fríjoles con huesito de cerdo y arroz":[100,["Remoje los fríjoles toda la noche. Cocínelos con los huesitos de cerdo en olla a presión 40 minutos (en olla normal, 1 hora y 45 minutos), con sal al final.",ARROZ,"Corte el plátano en rodajas y fríalo 2 minutos por lado.","Sirva los fríjoles con el arroz y el plátano."]],
 "Arepa con huevo y queso":[20,["Caliente la arepa en una sartén o en el horno, 3 minutos por lado.","Fría los huevos con poco aceite o revuélvalos con una pizca de sal.","Abra la arepa, ponga el queso y los huevos y sirva caliente."]],
 "Arepa con queso y aguacate":[15,["Caliente las arepas 3 minutos por lado en una sartén.","Corte el queso en tajadas y el aguacate en láminas.","Sirva las arepas con el queso y el aguacate, con una pizca de sal."]],
 "Arepa con aguacate y tomate":[12,["Caliente las arepas 3 minutos por lado en una sartén.","Aplaste el aguacate con sal y unas gotas de limón.","Sirva sobre las arepas con el tomate en rodajas."]],
@@ -563,7 +609,7 @@ const target=max*.97;
    opts.forEach(r=>{if(r===old||(u[r[0]]||0)>=cap)return;s.r=r;const t=cart().total;if(t<=target&&t>bt){best=r;bt=t}});
    s.r=best;if(best!==old){moved=true;upgraded=true}});
   if(!moved)break}
- const pool=["manzana","arandano","mango","uva","aguacate","campesino","granola",lac?"lechedl":"leche","huevo","queso","champinon","brocoli","papafr","nuggets","pechugaf","res","lomo","cerdopulpa","costilla","alitas","salmon","camaron","crema"].filter(k=>!banned.includes(k)&&!(A.tienda==="Olímpica"&&k==="huevo")),extra={};
+ const pool=["manzana","arandano","mango","uva","aguacate","campesino","granola",lac?"lechedl":"leche","huevo","queso","champinon","brocoli","papafr","nuggets","pechugaf","res","lomo","cerdopulpa","costilla","alitas","salmon","camaron","crema","fresa","naranja"].filter(k=>!banned.includes(k)&&!(A.tienda==="Olímpica"&&k==="huevo")),extra={};
  if(!trimmed.length&&slots.some(s=>s.r))for(let round=0;round<12;round++){let add=false;
   pool.forEach(k=>{if(cart({...extra,[k]:(extra[k]||0)+1}).total<=target){extra[k]=(extra[k]||0)+1;add=true}});
   if(!add)break}
