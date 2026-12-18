@@ -37,6 +37,8 @@ button,.btn{font:inherit;cursor:pointer;border-radius:14px;border:2px solid #d5d
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;margin:0;padding:12px 8px;font-size:15px;line-height:1.2}
 .tile .ti{display:flex;align-items:center;justify-content:center;height:52px;font-size:40px;line-height:1;color:#14573a}
 .tile .ti svg{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile.soon{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+.tile small{font-size:12px;font-weight:700;color:#5b6b63}
 .tile .ti img{max-height:52px;max-width:100%;object-fit:contain}
 button[aria-pressed=true]{border-color:#1F7A4D;background:#e2f2e8;font-weight:600}
 .go{background:#1F7A4D;border-color:#1F7A4D;color:#fff;font-weight:600}
@@ -488,7 +490,9 @@ function home(){
  ["Cuente cuántos son y cuánto tiene","Reciba el menú de la semana","Lleve la lista al mercado"].forEach((t,n)=>{const r=el("div",null,"how");r.append(el("b",n+1),el("span",t));app.append(r)});
  const go=el("button","Empezar gratis","go");go.style.marginTop="12px";go.onclick=()=>{track("empezar_cuestionario");i=0;ask();scrollTo(0,0)};app.append(go);
 }
+const SOON=["Ara","Éxito","Jumbo"];
 function ask(){
+ if(SOON.includes(A.tienda))A.tienda="";
  const q=Q[i],OP=q.k==="bebidas"?q.o.filter(x=>!hid(x)):q.o;app.innerHTML="";
  const bar=el("div",null,"bar"),f=el("i");f.style.width=(i+1)/Q.length*100+"%";bar.append(f);
  app.append(bar,el("h2",q.t));
@@ -497,6 +501,7 @@ function ask(){
   const mk=(s,d)=>{const b=el("button",s);b.setAttribute("aria-label",(d>0?"Más ":"Menos ")+l);b.onclick=()=>{A.gente[k]=Math.max(0,Math.min(12,A.gente[k]+d));v.textContent=A.gente[k];err.textContent=""};return b};
   c.append(mk("−",-1),v,mk("+",1));r.append(el("span",l),c);app.append(r)});
  else{const tw=q.tiles?el("div",null,"tiles"):null;OP.forEach(o=>{const b=q.tiles?tile(q,o):el("button",o);
+  if(q.k==="tienda"&&SOON.includes(o)){b.disabled=true;b.classList.add("soon");b.append(el("small","Pronto"))}
   const on=()=>q.m?(A[q.k]||[]).includes(o):A[q.k]===o;
   b.setAttribute("aria-pressed",on());
   b.onclick=()=>{if(q.m){let s=A[q.k]||[];s=s.includes(o)?s.filter(x=>x!==o):[...s,o];
