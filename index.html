@@ -115,7 +115,25 @@ jnaranja:["Jugo Naranja Fresco Tree Fruts 1 L",6600,1000],
 jmandarina:["Jugo de Mandarina Tree Fruts 1 L",8250,1000],
 pulpa:["Pulpa Congelada Tree Fruts 3 und 480 g (mango, mora y guanábana)",6300,750],
 gaseosa:["Gaseosa Coca-Cola Original 1.750 ml",6490,1750],
-agua:["Agua sin gas Omi 5.000 ml",3750,5000]};
+agua:["Agua sin gas Omi 5.000 ml",3750,5000],
+res:["Molida de Res 85/15 Red Cut 500 g",15700,500],
+lomo:["Lomo de Cerdo Red Cut 500 g",13450,500],
+muslo:["Maxi Muslos de Pollo Brasset 800 g",9990,800],
+pasta:["Spaghetti Deliziare 500 g",3990,500],
+frijol:["Fríjol Cargamanto Rojo El Estío 500 g",6200,500],
+garbanzo:["Garbanzo El Estío 500 g",2690,500],
+avena:["Avena en Hojuelas Fit Graan 400 g",2250,400],
+arepa:["Arepa Blanca Masmaí 5 und 500 g",1990,5],
+pan:["Pan Tajado Blanco Horneaditos 450 g",2990,450],
+zanahoria:["Zanahoria 1 kg",2550,1000],
+brocoli:["Brócoli unidad",7450,350],
+pimenton:["Pimentón unidad",1500,150],
+pepino:["Pepino cohombro unidad",2050,250],
+aguacate:["Aguacate La Huerta unidad",5450,220],
+mazorca:["Mazorca unidad",3500,300],
+champinon:["Champiñón 250 g",7900,250],
+ensalada:["Ensalada Verde La Huerta 150 g",8990,150],
+lechedl:["Leche Deslactosada Latti bolsa 900 ml",3250,900]};
 const F=["Estufa","Fogón de leña","Olla a presión"],H=["Horno","Freidora de aire"],M=["Microondas"];
 const R={
 des:[
@@ -130,7 +148,22 @@ des:[
 ["Huevos con papa y queso",{huevo:2,papa:150,queso:40},F],
 ["Plátano con queso y crema de leche",{platano:200,queso:50,crema:30},[...F,...H]],
 ["Arroz con leche",{arroz:60,leche:250},F],
-["Arroz con huevo",{arroz:80,huevo:2},F]],
+["Arroz con huevo",{arroz:80,huevo:2},F],
+["Arepa con huevo y queso",{arepa:1,huevo:2,queso:40},[...F,...H]],
+["Arepa con queso y aguacate",{arepa:2,queso:40,aguacate:55},[...F,...H]],
+["Arepa con aguacate y tomate",{arepa:2,aguacate:110,tomate:50},[...F,...H]],
+["Huevos pericos con arepa",{huevo:2,tomate:80,cebolla:40,arepa:1},F],
+["Avena con leche y banano",{avena:50,leche:250,banano:1},[...F,...M]],
+["Avena con banano y manzana",{avena:50,banano:1,manzana:100},[...F,...M]],
+["Tostadas con huevo y tomate",{pan:60,huevo:2,tomate:50},[...F,...H]],
+["Tostadas con aguacate y tomate",{pan:60,aguacate:55,tomate:60},null],
+["Huevos con champiñones",{huevo:2,champinon:60,cebolla:30},F],
+["Aguacate con huevo cocido y tomate",{aguacate:110,huevo:2,tomate:50},F],
+["Aguacate con tomate",{aguacate:110,tomate:80},null],
+["Mazorca con queso",{mazorca:150,queso:40},F],
+["Plátano con aguacate",{platano:200,aguacate:80},[...F,...H]],
+["Omelette de champiñones y queso",{huevo:3,champinon:70,queso:40},F],
+["Fruta con queso",{manzana:150,queso:50},null]],
 fuerte:[
 ["Pollo con arroz y ensalada",{pollo:150,arroz:90,tomate:80,cebolla:30},F],
 ["Lentejas con arroz",{lenteja:80,arroz:70,tomate:50,cebolla:30},F],
@@ -151,12 +184,118 @@ fuerte:[
 ["Salmón a la plancha con arroz y ensalada",{salmon:120,arroz:80,tomate:80,limon:20},[...F,...H]],
 ["Arroz con huevo y tomate",{arroz:90,huevo:2,tomate:60,cebolla:30},F],
 ["Papa guisada con arroz",{papa:250,arroz:80,tomate:60,cebolla:30},F],
-["Sopa de lentejas con papa",{lenteja:70,papa:200,cebolla:30,tomate:40},F]]};
+["Sopa de lentejas con papa",{lenteja:70,papa:200,cebolla:30,tomate:40},F],
+["Pollo guisado con papa y arroz",{muslo:200,papa:200,arroz:70,tomate:50,cebolla:30},F],
+["Muslos de pollo al horno con verduras",{muslo:220,zanahoria:80,papa:150,cebolla:30},H],
+["Pollo en salsa criolla con arroz",{muslo:200,arroz:80,tomate:80,cebolla:50},F],
+["Arroz con pollo",{pollo:120,arroz:100,zanahoria:50,pimenton:40,cebolla:30},F],
+["Pechuga con brócoli y champiñones",{pechugaf:150,brocoli:100,champinon:60},F],
+["Ensalada de pollo con aguacate",{pollo:130,ensalada:50,aguacate:60,tomate:60},F],
+["Ajiaco sencillo",{muslo:150,papa:250,mazorca:150,cebolla:30},F],
+["Sancocho de pollo",{muslo:200,papa:150,platano:100,mazorca:100,cebolla:30},F],
+["Sudado de pollo",{muslo:200,papa:250,tomate:80,cebolla:40},F],
+["Sopa de pollo con verduras",{pollo:100,papa:150,zanahoria:60,cebolla:30,mazorca:50},F],
+["Pollo con pasta y brócoli",{pollo:120,pasta:80,brocoli:60},F],
+["Milanesa de pollo con papa y ensalada",{milanesa:110,papa:250,ensalada:40},[...F,...H]],
+["Carne molida con arroz y ensalada",{res:130,arroz:90,tomate:60,cebolla:30},F],
+["Pasta con carne molida",{pasta:90,res:100,tomate:100,cebolla:30},F],
+["Albóndigas con papa",{res:140,papa:250,tomate:80,cebolla:40},F],
+["Hamburguesa casera con papa al horno",{res:130,papa:250,cebolla:30,tomate:50},H],
+["Carne molida con brócoli y pimentón",{res:140,brocoli:100,pimenton:40,cebolla:30},F],
+["Lomo de cerdo con papa y ensalada",{lomo:140,papa:250,tomate:60,cebolla:30},[...F,...H]],
+["Cerdo al horno con zanahoria y papa",{lomo:150,zanahoria:100,cebolla:30,papa:150},H],
+["Lomo de cerdo con arroz y aguacate",{lomo:140,arroz:90,aguacate:55},F],
+["Lomo de cerdo con champiñones",{lomo:150,champinon:80,cebolla:40,tomate:60},F],
+["Tilapia con verduras al vapor",{tilapia:140,zanahoria:80,brocoli:80},F],
+["Tilapia al horno con papa",{tilapia:140,papa:250,limon:20},H],
+["Salmón con brócoli",{salmon:130,brocoli:100,limon:20},[...F,...H]],
+["Pasta con atún",{pasta:90,atun:85,tomate:80,cebolla:30},F],
+["Ensalada de atún con aguacate",{atun:85,aguacate:80,tomate:80,cebolla:20},null],
+["Camarones salteados con verduras",{camaron:130,pimenton:40,champinon:60,cebolla:30},F],
+["Pasta con camarones",{pasta:90,camaron:120,tomate:70,cebolla:30},F],
+["Fríjoles con arroz y aguacate",{frijol:80,arroz:70,aguacate:55,tomate:40,cebolla:30},F],
+["Garbanzos guisados con papa",{garbanzo:80,papa:200,tomate:70,cebolla:30},F],
+["Ensalada de garbanzos",{garbanzo:70,tomate:80,pepino:80,cebolla:30,limon:20},F],
+["Pasta con salsa de tomate y verduras",{pasta:100,tomate:120,cebolla:30,zanahoria:50,pimenton:30},F],
+["Arroz con verduras",{arroz:90,zanahoria:60,pimenton:40,cebolla:30,champinon:40},F],
+["Tortilla de verduras",{huevo:3,zanahoria:50,pimenton:40,cebolla:30},F],
+["Champiñones gratinados con queso",{champinon:150,queso:60,tomate:50},H],
+["Brócoli gratinado con queso y huevo",{brocoli:150,queso:60,huevo:1},H],
+["Papa rellena de queso y brócoli",{papa:300,queso:60,brocoli:50},[...H,...M]],
+["Sopa de verduras con papa",{papa:200,zanahoria:80,mazorca:75,cebolla:30},F],
+["Arepa rellena de queso y aguacate",{arepa:2,queso:60,aguacate:55},[...F,...H]],
+["Crema de brócoli",{brocoli:150,papa:100,cebolla:30,leche:100},F],
+["Lentejas guisadas con zanahoria y arroz",{lenteja:70,arroz:60,zanahoria:60,cebolla:30,tomate:40},F],
+["Pasta con queso y brócoli",{pasta:90,queso:50,brocoli:80},F],
+["Ensalada de aguacate, pepino y champiñones",{aguacate:110,pepino:80,champinon:60,tomate:60},null]]};
 const DK={"Jugo de naranja":"jnaranja","Jugo de mandarina":"jmandarina","Jugo de mora":"pulpa","Jugo de mango":"pulpa","Jugo de guanábana":"pulpa","Gaseosa":"gaseosa","Agua":"agua"};
-const TIP={"Jugo de mora":"Licue 1 sobre de pulpa de mora (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de mango":"Licue 1 sobre de pulpa de mango (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de guanábana":"Licue 1 sobre de pulpa de guanábana (descongelada) con 600 ml de agua o leche y endulce al gusto."};
-const NM={pollo:"pechuga de pollo",tilapia:"filete de tilapia",atun:"atún en agua",huevo:"huevo",leche:"leche",queso:"queso mozzarella",arroz:"arroz",lenteja:"lentejas",papa:"papa",tomate:"tomate",cebolla:"cebolla cabezona",platano:"plátano",banano:"banano",manzana:"manzana",limon:"limón",salmon:"salmón",camaron:"camarones",pechugaf:"pechuga en filetes",milanesa:"milanesa de pollo",nuggets:"nuggets de pollo",papafr:"papas a la francesa",crema:"crema de leche",arandano:"arándanos"};
+const TIP={"Jugo de mora":"Licue 1 sobre de pulpa de mora (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de mango":"Licue 1 sobre de pulpa de mango (descongelada) con 600 ml de agua y endulce al gusto.","Jugo de guanábana":"Licue 1 sobre de pulpa de guanábana (descongelada) con 600 ml de agua y endulce al gusto."};
+const NM={res:"carne molida de res",lomo:"lomo de cerdo",muslo:"muslos de pollo",pasta:"espagueti",frijol:"fríjol cargamanto",garbanzo:"garbanzos",avena:"avena en hojuelas",arepa:"arepa",pan:"pan tajado",zanahoria:"zanahoria",brocoli:"brócoli",pimenton:"pimentón",pepino:"pepino",aguacate:"aguacate",mazorca:"mazorca",champinon:"champiñones",ensalada:"ensalada verde",lechedl:"leche deslactosada",pollo:"pechuga de pollo",tilapia:"filete de tilapia",atun:"atún en agua",huevo:"huevo",leche:"leche",queso:"queso mozzarella",arroz:"arroz",lenteja:"lentejas",papa:"papa",tomate:"tomate",cebolla:"cebolla cabezona",platano:"plátano",banano:"banano",manzana:"manzana",limon:"limón",salmon:"salmón",camaron:"camarones",pechugaf:"pechuga en filetes",milanesa:"milanesa de pollo",nuggets:"nuggets de pollo",papafr:"papas a la francesa",crema:"crema de leche",arandano:"arándanos"};
 const ARROZ="Lave el arroz y póngalo en una olla con el doble de agua que de arroz y una pizca de sal. Cuando hierva, tape y baje el fuego al mínimo 18 minutos. Apague y déjelo tapado 5 minutos más.";
+const PASTA="Cocine la pasta en abundante agua hirviendo con sal, 9 a 11 minutos, hasta que esté suave pero firme. Escúrrala.";
+const PAPA="Pele la papa, córtela en trozos y cocínela en agua con sal 15 a 20 minutos, hasta que esté blanda.";
+const SOF="Pique la cebolla y el tomate y sofríalos con poco aceite 4 minutos.";
+const FRIJOL="Remoje los fríjoles toda la noche. Cocínelos en olla a presión 35 a 40 minutos (en olla normal, 1 hora y 30 minutos), con sal al final.";
+const GARB="Remoje los garbanzos toda la noche. Cocínelos en olla a presión 25 minutos (en olla normal, 1 hora y 15 minutos), hasta que estén blandos.";
 const T={
+"Arepa con huevo y queso":[20,["Caliente la arepa en una sartén o en el horno, 3 minutos por lado.","Fría los huevos con poco aceite o revuélvalos con una pizca de sal.","Abra la arepa, ponga el queso y los huevos y sirva caliente."]],
+"Arepa con queso y aguacate":[15,["Caliente las arepas 3 minutos por lado en una sartén.","Corte el queso en tajadas y el aguacate en láminas.","Sirva las arepas con el queso y el aguacate, con una pizca de sal."]],
+"Arepa con aguacate y tomate":[12,["Caliente las arepas 3 minutos por lado en una sartén.","Aplaste el aguacate con sal y unas gotas de limón.","Sirva sobre las arepas con el tomate en rodajas."]],
+"Huevos pericos con arepa":[20,["Pique el tomate y la cebolla en cuadritos.","Sofríalos con poco aceite 3 minutos y agregue los huevos batidos con sal.","Revuelva 2 a 3 minutos hasta que cuajen.","Caliente la arepa 3 minutos por lado y sirva todo junto."]],
+"Avena con leche y banano":[15,["Ponga la avena con la leche en una olla a fuego medio.","Cocine 5 a 7 minutos moviendo, hasta que espese. En microondas, 2 a 3 minutos.","Pique el banano, póngalo encima y sirva tibia."]],
+"Avena con banano y manzana":[15,["Cocine la avena con 1 taza de agua a fuego medio 5 minutos, moviendo. En microondas, 2 a 3 minutos.","Pique el banano y la manzana.","Sirva la avena tibia con la fruta encima."]],
+"Tostadas con huevo y tomate":[15,["Tueste el pan en una sartén seca o en el horno, 2 minutos por lado.","Pique el tomate y mézclelo con una pizca de sal.","Fría los huevos con poco aceite.","Arme las tostadas con el tomate y los huevos."]],
+"Tostadas con aguacate y tomate":[10,["Tueste el pan si tiene sartén u horno; si no, úselo así.","Aplaste el aguacate con sal y unas gotas de limón.","Úntelo en el pan y ponga el tomate en rodajas encima."]],
+"Huevos con champiñones":[15,["Lamine los champiñones y pique la cebolla.","Sofríalos con poco aceite 4 minutos, hasta que suelten el agua y se doren.","Agregue los huevos batidos con sal y revuelva 2 a 3 minutos."]],
+"Aguacate con huevo cocido y tomate":[15,["Cocine los huevos 10 minutos en agua hirviendo y páselos a agua fría.","Pele los huevos y parta el aguacate.","Sirva con el tomate en rodajas y una pizca de sal."]],
+"Aguacate con tomate":[5,["Parta el aguacate y quítele la semilla.","Corte el tomate en rodajas.","Sirva con sal y unas gotas de limón."]],
+"Mazorca con queso":[30,["Cocine la mazorca entera en agua con sal 25 minutos.","Escúrrala y córtela en trozos.","Sirva con el queso en tajadas."]],
+"Plátano con aguacate":[20,["Pele el plátano y córtelo en rodajas gruesas.","Dórelo en una sartén con poco aceite, 4 a 5 minutos por lado.","Sirva con el aguacate en láminas y una pizca de sal."]],
+"Omelette de champiñones y queso":[15,["Lamine los champiñones y sofríalos con poco aceite 4 minutos.","Bata los huevos con sal y viértalos en una sartén caliente con poco aceite.","Ponga los champiñones y el queso en una mitad, doble y cocine 1 minuto."]],
+"Fruta con queso":[5,["Lave la manzana y quítele el centro.","Córtela en trozos y sirva con el queso en tajadas."]],
+"Pollo guisado con papa y arroz":[60,[ARROZ,SOF,"Agregue los muslos con sal y pimienta y dórelos 5 minutos por lado.","Añada la papa en trozos y 1 taza de agua. Tape y cocine 30 minutos a fuego medio, hasta que el pollo esté blando.","Sirva el guiso con el arroz."]],
+"Muslos de pollo al horno con verduras":[60,["Caliente el horno a 200 °C.","Pele la papa y la zanahoria y córtelas en trozos. Corte la cebolla en aros.","Ponga los muslos y las verduras en una bandeja con sal, pimienta y un poco de aceite.","Hornee 45 minutos, volteando a la mitad, hasta que el pollo esté dorado y no quede rosado por dentro."]],
+"Pollo en salsa criolla con arroz":[55,[ARROZ,"Sazone los muslos con sal y pimienta y dórelos en una olla con poco aceite, 5 minutos por lado.","Agregue el tomate y la cebolla en trozos y media taza de agua. Tape y cocine 30 minutos a fuego medio.","Sirva el pollo con su salsa sobre el arroz."]],
+"Arroz con pollo":[50,["Corte el pollo en cubos y sazónelo con sal y pimienta. Pique la cebolla, la zanahoria y el pimentón.","Dore el pollo con poco aceite 5 minutos. Agregue las verduras y sofría 3 minutos.","Añada el arroz lavado y el doble de agua, con sal. Cuando hierva, tape y cocine a fuego mínimo 18 minutos.","Apague, deje reposar tapado 5 minutos y sirva."]],
+"Pechuga con brócoli y champiñones":[30,["Sazone los filetes con sal y pimienta y dórelos en una sartén 4 minutos por lado. Retírelos.","En la misma sartén sofría los champiñones laminados 4 minutos.","Agregue el brócoli en ramitos con 3 cucharadas de agua, tape y cocine 4 minutos.","Sirva todo junto."]],
+"Ensalada de pollo con aguacate":[25,["Sazone el pollo y cocínelo en una sartén con poco aceite, 6 a 7 minutos por lado. Déjelo reposar y córtelo en tiras.","Ponga la ensalada verde en un plato con el tomate picado y el aguacate en láminas.","Agregue el pollo y aderece con sal y unas gotas de limón."]],
+"Ajiaco sencillo":[70,["Ponga los muslos en una olla con agua, sal y la cebolla picada. Cocine 25 minutos.","Agregue la papa en trozos y la mazorca en rodajas.","Cocine 30 minutos más a fuego medio, hasta que parte de la papa se deshaga y espese el caldo.","Saque los muslos, desmenúcelos y devuélvalos a la olla. Pruebe la sal y sirva caliente."]],
+"Sancocho de pollo":[75,["Ponga los muslos en una olla con agua, sal y la cebolla. Cocine 25 minutos.","Agregue el plátano en trozos y la mazorca en rodajas. Cocine 15 minutos.","Añada la papa en trozos y cocine 20 minutos más.","Sirva caliente con el caldo."]],
+"Sudado de pollo":[60,["Pele la papa y córtela en rodajas gruesas. Corte el tomate y la cebolla en rodajas.","En una olla, haga capas de cebolla, tomate, los muslos sazonados con sal y pimienta, y la papa.","Agregue media taza de agua, tape y cocine a fuego bajo 40 minutos.","Sirva caliente."]],
+"Sopa de pollo con verduras":[50,["Ponga el pollo en una olla con agua, sal y la cebolla. Cocine 15 minutos.","Agregue la papa, la zanahoria y la mazorca en trozos.","Cocine 20 minutos más, hasta que todo esté blando.","Desmenuce el pollo, devuélvalo a la olla y sirva."]],
+"Pollo con pasta y brócoli":[35,[PASTA,"Corte el pollo en cubos, sazónelo y dórelo en una sartén 6 minutos.","Agregue el brócoli en ramitos y 3 cucharadas de agua. Tape y cocine 3 minutos.","Mezcle con la pasta y sirva."]],
+"Milanesa de pollo con papa y ensalada":[40,[PAPA,"Cocine la milanesa según el empaque: en sartén con poco aceite, 4 a 5 minutos por lado, o en horno a 200 °C, unos 20 minutos.","Sirva con la papa y la ensalada verde."]],
+"Carne molida con arroz y ensalada":[40,[ARROZ,SOF,"Agregue la carne molida con sal y pimienta y cocine 8 a 10 minutos, desmenuzándola, hasta que no quede rosada.","Sirva la carne con el arroz."]],
+"Pasta con carne molida":[40,[PASTA,SOF,"Agregue la carne molida con sal y cocine 8 minutos, desmenuzándola. Añada media taza de agua y cocine 5 minutos más.","Mezcle con la pasta y sirva."]],
+"Albóndigas con papa":[50,[PAPA,"Pique la cebolla muy fina y mézclela con la carne, sal y pimienta. Forme bolitas.","Sofría el tomate picado con poco aceite 3 minutos, agregue media taza de agua y las albóndigas.","Tape y cocine 15 minutos, hasta que estén firmes por dentro. Sirva con la papa."]],
+"Hamburguesa casera con papa al horno":[50,["Caliente el horno a 200 °C. Pele la papa, córtela en bastones, póngale sal y poco aceite y hornee 30 minutos, volteándola a la mitad.","Mezcle la carne con la cebolla picada fina, sal y pimienta. Forme tortas.","Cocínelas en una sartén caliente 4 a 5 minutos por lado, hasta que no queden rosadas por dentro.","Sirva con el tomate en rodajas y la papa."]],
+"Carne molida con brócoli y pimentón":[30,["Pique el pimentón y la cebolla. Separe el brócoli en ramitos.","Cocine la carne con sal y pimienta 8 minutos, desmenuzándola.","Agregue la cebolla y el pimentón y cocine 3 minutos.","Añada el brócoli con 3 cucharadas de agua, tape y cocine 4 minutos."]],
+"Lomo de cerdo con papa y ensalada":[45,[PAPA,"Corte el lomo en filetes gruesos y sazónelo con sal y pimienta.","Dórelo en una sartén con poco aceite, 5 a 6 minutos por lado, hasta que no quede rosado.","Corte el tomate y la cebolla en rodajas con sal y sirva todo junto."]],
+"Cerdo al horno con zanahoria y papa":[70,["Caliente el horno a 190 °C.","Sazone el lomo con sal y pimienta. Pele y corte la zanahoria y la papa en trozos.","Póngalo todo en una bandeja con la cebolla en aros y un poco de aceite.","Hornee 45 a 50 minutos, volteando a la mitad, hasta que el cerdo esté bien cocido por dentro."]],
+"Lomo de cerdo con arroz y aguacate":[45,[ARROZ,"Corte el lomo en filetes y sazónelos con sal y pimienta.","Dórelos en una sartén con poco aceite, 5 a 6 minutos por lado, hasta que no queden rosados.","Sirva con el arroz y el aguacate en láminas."]],
+"Lomo de cerdo con champiñones":[35,["Corte el lomo en filetes y sazónelos con sal y pimienta.","Dórelos 5 minutos por lado en una sartén y retírelos.","En la misma sartén sofría la cebolla, el tomate y los champiñones laminados 6 minutos.","Devuelva el cerdo, tape 3 minutos y sirva."]],
+"Tilapia con verduras al vapor":[30,["Si la tilapia está congelada, descongélela antes en la nevera. Sazónela con sal.","Corte la zanahoria en rodajas y el brócoli en ramitos.","Cocine las verduras 6 minutos al vapor o en poca agua con tapa.","Dore la tilapia en una sartén con poco aceite, 3 a 4 minutos por lado, y sirva con las verduras."]],
+"Tilapia al horno con papa":[50,["Caliente el horno a 200 °C. Pele la papa, córtela en trozos y hornéela 25 minutos con sal y poco aceite.","Si la tilapia está congelada, descongélela antes. Sazónela con sal y limón.","Agregue la tilapia a la bandeja y hornee 12 a 15 minutos más, hasta que se desmenuce con un tenedor."]],
+"Salmón con brócoli":[30,["Si el salmón está congelado, descongélelo antes en la nevera. Sazónelo con sal y limón.","Dórelo en una sartén con poco aceite, 4 a 5 minutos por lado, o hornéelo a 200 °C de 12 a 15 minutos.","Cocine el brócoli en ramitos 4 minutos en poca agua con tapa y sirva."]],
+"Pasta con atún":[30,[PASTA,SOF,"Escurra el atún, agréguelo al sofrito y caliente 2 minutos.","Mezcle con la pasta y sirva."]],
+"Ensalada de atún con aguacate":[10,["Escurra el atún.","Pique el aguacate, el tomate y la cebolla.","Mezcle todo con sal y unas gotas de limón."]],
+"Camarones salteados con verduras":[25,["Descongele los camarones en la nevera. Pique el pimentón y la cebolla y lamine los champiñones.","Sofría las verduras con poco aceite 5 minutos.","Agregue los camarones (ya vienen cocidos) y caliente solo 2 minutos, con sal, para que no se endurezcan."]],
+"Pasta con camarones":[30,[PASTA,SOF,"Agregue los camarones descongelados (ya vienen cocidos) y caliente 2 minutos.","Mezcle con la pasta y sirva."]],
+"Fríjoles con arroz y aguacate":[90,[FRIJOL,SOF+" Agréguelo a los fríjoles y cocine 10 minutos más.",ARROZ,"Sirva los fríjoles con el arroz y el aguacate en láminas."]],
+"Garbanzos guisados con papa":[70,[GARB,SOF,"Agregue la papa en cuadros, los garbanzos escurridos, sal y 1 taza de agua.","Tape y cocine 20 minutos a fuego medio, hasta que la papa esté blanda."]],
+"Ensalada de garbanzos":[40,[GARB,"Pique el tomate, el pepino y la cebolla.","Mezcle con los garbanzos fríos, sal, limón y un chorrito de aceite."]],
+"Pasta con salsa de tomate y verduras":[40,[PASTA,"Ralle la zanahoria y pique la cebolla y el pimentón.","Sofría las verduras con poco aceite 5 minutos, agregue el tomate picado y cocine 10 minutos, aplastándolo, con sal.","Mezcle la salsa con la pasta y sirva."]],
+"Arroz con verduras":[40,["Pique la zanahoria, el pimentón y la cebolla en cuadritos y lamine los champiñones.","Sofríalos con poco aceite 4 minutos.","Agregue el arroz lavado y el doble de agua, con sal. Cuando hierva, tape y cocine a fuego mínimo 18 minutos.","Deje reposar tapado 5 minutos y sirva."]],
+"Tortilla de verduras":[25,["Ralle la zanahoria y pique el pimentón y la cebolla finos.","Sofríalos con poco aceite 4 minutos.","Bata los huevos con sal, mézclelos con las verduras y viértalos en la sartén.","Cocine tapado a fuego bajo, 4 minutos por lado, hasta que cuaje."]],
+"Champiñones gratinados con queso":[25,["Caliente el horno a 200 °C.","Ponga los champiñones en una bandeja con sal y poco aceite.","Cúbralos con el tomate en rodajas y el queso.","Hornee 12 a 15 minutos, hasta que el queso gratine."]],
+"Brócoli gratinado con queso y huevo":[30,["Caliente el horno a 200 °C. Separe el brócoli en ramitos y cocínelo 4 minutos en agua con sal. Escúrralo.","Póngalo en una bandeja, rompa el huevo encima y cubra con el queso.","Hornee 12 a 15 minutos, hasta que el huevo cuaje y el queso gratine."]],
+"Papa rellena de queso y brócoli":[40,["Lave la papa y cocínela entera: 8 a 10 minutos en microondas, o 40 minutos en horno a 200 °C, hasta que esté blanda.","Cocine el brócoli en ramitos 4 minutos en agua con sal y píquelo.","Abra la papa, mezcle la pulpa con el brócoli y el queso, y vuelva a rellenarla.","Gratine 5 minutos en horno o 40 segundos en microondas."]],
+"Sopa de verduras con papa":[45,["Pele y corte la papa y la zanahoria en cubos. Corte la mazorca en rodajas.","Ponga todo en una olla con agua que lo cubra, la cebolla picada y sal.","Cocine 25 a 30 minutos, hasta que las verduras estén blandas.","Sirva caliente."]],
+"Arepa rellena de queso y aguacate":[15,["Caliente las arepas 3 minutos por lado en una sartén.","Ábralas por la mitad y rellénelas con el queso en tajadas.","Métalas 1 minuto más a la sartén para que el queso se derrita y agregue el aguacate en láminas."]],
+"Crema de brócoli":[35,["Pele la papa y córtela en cubos. Separe el brócoli en ramitos.","Cocine la papa, el brócoli y la cebolla en agua con sal 15 minutos.","Licue todo con la leche y un poco del caldo hasta que quede cremoso.","Caliente 3 minutos y sirva."]],
+"Lentejas guisadas con zanahoria y arroz":[55,["Lave las lentejas y cocínelas en agua que las cubra por tres dedos, 30 minutos (en olla a presión, 15).","Sofría la cebolla, el tomate y la zanahoria rallada 5 minutos y agréguelos con sal.","Cocine 10 minutos más.",ARROZ,"Sirva las lentejas con el arroz."]],
+"Pasta con queso y brócoli":[25,[PASTA,"Cocine el brócoli en ramitos los últimos 3 minutos junto con la pasta.","Escurra, mezcle con el queso en trozos hasta que se derrita y sirva."]],
+"Ensalada de aguacate, pepino y champiñones":[10,["Lave los champiñones y lamínelos. Corte el pepino y el tomate en cuadros.","Pique el aguacate y mezcle todo.","Aderece con sal y unas gotas de limón."]],
 "Arroz con leche":[30,["Lave el arroz y cocínelo en una olla con 2 tazas de agua a fuego medio 15 minutos.","Agregue la leche y cocine 10 minutos más a fuego bajo, moviendo para que no se pegue.","Endulce al gusto y sirva tibio."]],
 "Arroz con huevo":[25,[ARROZ,"Fría los huevos en una sartén con poco aceite hasta que la clara cuaje.","Sirva el arroz con los huevos encima y una pizca de sal."]],
 "Arroz con huevo y tomate":[35,[ARROZ,"Pique la cebolla y el tomate y sofríalos con poco aceite 4 minutos.","Bata los huevos con sal, échelos al sofrito y revuelva 2 a 3 minutos hasta que cuajen.","Sirva sobre el arroz."]],
@@ -192,7 +331,8 @@ const T={
 function line(k,q){const n=Math.max(1,Math.ceil(q-1e-9));
  if(k==="huevo")return n+(n>1?" huevos":" huevo");
  if(k==="banano")return n+(n>1?" bananos":" banano");
- const v=Math.max(5,Math.round(q/5)*5),u=k==="leche"?"ml":"g";
+ if(k==="arepa")return n+(n>1?" arepas":" arepa");
+ const v=Math.max(5,Math.round(q/5)*5),u=k==="leche"||k==="lechedl"?"ml":"g";
  return (v>=1000?(v/1000).toFixed(1).replace(".",",")+" kg":v+" "+u)+" de "+NM[k]}
 function meal(s,p){
  if(!s.r)return el("p",s.m+": sin opción con lo que marcó");
@@ -205,12 +345,27 @@ function meal(s,p){
  const ing=el("ul");Object.entries(s.r[1]).forEach(([k,q])=>ing.append(el("li",line(k,q*p.portions))));
  ing.append(el("li","Sal, pimienta y aceite al gusto"));
  const st=el("ol");rec[1].forEach(t=>st.append(el("li",t)));
- body.append(ing,el("h4","Paso a paso"),st);if(s.drink)body.append(el("h4","Para tomar"),el("p",s.drink+": 1 vaso (250 ml) por persona. "+(TIP[s.drink]||"Listo para tomar."),"tip"));d.append(sm,body);
+ body.append(ing,el("h4","Paso a paso"),st);if(s.drink)body.append(el("h4","Para tomar"),el("p",s.drink+": 1 vaso (250 ml) por persona. "+(lowSugar()?(TIP[s.drink]||"Listo para tomar.").replace(" y endulce al gusto",", sin azúcar"):(TIP[s.drink]||"Listo para tomar.")),"tip"));d.append(sm,body);
  d.addEventListener("toggle",()=>{if(d.open)track("receta_abierta",{receta:s.r[0]})});
  return d}
-const NO={Pescado:["atun","tilapia","salmon","camaron"],"Lácteos":["leche","queso","crema"],Huevo:["huevo"],Pollo:["pollo","pechugaf","milanesa","nuggets"]};
+const NO={Pescado:["atun","tilapia","salmon","camaron"],"Lácteos":["leche","queso","crema"],Huevo:["huevo"],Pollo:["pollo","pechugaf","milanesa","nuggets","muslo"],Res:["res"],Cerdo:["lomo"],"Lentejas y fríjoles":["lenteja","frijol","garbanzo"]};
+const FL={meat:["pollo","pechugaf","milanesa","nuggets","muslo","res","lomo"],fish:["atun","tilapia","salmon"],shell:["camaron"],dairy:["leche","lechedl","queso","crema"],egg:["huevo"],gluten:["pasta","pan","avena","milanesa","nuggets"],carb:["arroz","papa","platano","pasta","pan","arepa","avena","papafr","lenteja","frijol","garbanzo","mazorca","banano","manzana"]};
+const NODIET="No seguimos ninguna dieta",NOALER="Nadie tiene alergias";
+function bannedList(){const b=new Set(),d=A.dieta||[],al=A.alergias||[],add=l=>l.forEach(k=>b.add(k));
+ (A.no||[]).forEach(x=>add(NO[x]||[]));
+ if(d.includes("Vegetariana")){add(FL.meat);add(FL.fish);add(FL.shell)}
+ if(d.includes("Vegana")){add(FL.meat);add(FL.fish);add(FL.shell);add(FL.dairy);add(FL.egg);add(["pan"])}
+ if(d.includes("Sin gluten")||al.includes("Gluten"))add(FL.gluten);
+ if(d.includes("Baja en carbohidratos"))add(FL.carb);
+ if(al.includes("Lácteos"))add(FL.dairy);
+ if(al.includes("Lactosa"))add(["leche","queso","crema"]);
+ if(al.includes("Huevo"))add(FL.egg);
+ if(al.includes("Pescado"))add(FL.fish);
+ if(al.includes("Mariscos"))add(FL.shell);
+ return [...b]}
+const lowSugar=()=>(A.dieta||[]).includes("Baja en azúcar");
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
-const G={pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg",jnaranja:"Jugo de naranja 1 L",jmandarina:"Jugo de mandarina 1 L",pulpa:"Pulpa congelada de fruta (mora, mango, guanábana)",gaseosa:"Gaseosa 1,75 L",agua:"Agua sin gas 5 L"};
+const G={res:"Carne molida de res 500 g",lomo:"Lomo de cerdo 500 g",muslo:"Muslos de pollo 800 g",pasta:"Espagueti 500 g",frijol:"Fríjol cargamanto 500 g",garbanzo:"Garbanzo 500 g",avena:"Avena en hojuelas 400 g",arepa:"Arepas blancas x5",pan:"Pan tajado 450 g",zanahoria:"Zanahoria 1 kg",brocoli:"Brócoli (unidad)",pimenton:"Pimentón (unidad)",pepino:"Pepino cohombro (unidad)",aguacate:"Aguacate (unidad)",mazorca:"Mazorca (unidad)",champinon:"Champiñón 250 g",ensalada:"Ensalada verde lista 150 g",lechedl:"Leche deslactosada 900 ml",pollo:"Pechuga de pollo 500 g",tilapia:"Filete de tilapia 400 g",atun:"Atún en agua 170 g",huevo:"Huevos x12",leche:"Leche entera 900 ml",queso:"Queso mozzarella 400 g",arroz:"Arroz 500 g",lenteja:"Lentejas 500 g",papa:"Papa 2,5 kg",tomate:"Tomate 1 kg",cebolla:"Cebolla cabezona 1 kg",platano:"Plátano 1 kg",banano:"Banano (unidad)",manzana:"Manzana 1 kg",limon:"Limón 1 kg",salmon:"Filete de salmón 350 g",camaron:"Camarón precocido 400 g",pechugaf:"Filetes de pechuga 600 g",milanesa:"Milanesa de pollo 320 g",nuggets:"Nuggets de pollo 300 g",papafr:"Papas a la francesa 500 g",crema:"Crema de leche 200 g",arandano:"Arándanos 125 g",aceite:"Aceite vegetal 3 L",sal:"Sal 1 kg",jnaranja:"Jugo de naranja 1 L",jmandarina:"Jugo de mandarina 1 L",pulpa:"Pulpa congelada de fruta (mora, mango, guanábana)",gaseosa:"Gaseosa 1,75 L",agua:"Agua sin gas 5 L"};
 const Q=[
 {k:"tienda",t:"¿Dónde le queda más fácil comprar?",o:["D1","Ara","Éxito","Jumbo","Olímpica"]},
 {k:"gente",t:"¿Cuántos comen en la casa?",n:[["a","Adultos (18 o más)"],["n0","Niños de 0 a 2"],["n1","Niños de 3 a 7"],["n2","Niños de 8 a 12"],["n3","De 13 a 17"]]},
@@ -218,7 +373,9 @@ const Q=[
 {k:"dias",t:"¿Qué días quiere cocinar?",o:DIAS,m:1},
 {k:"comidas",t:"¿Qué comidas?",o:["Desayuno","Almuerzo","Comida"],m:1},
 {k:"cocina",t:"¿En qué puede cocinar?",o:["Estufa","Horno","Microondas","Olla a presión","Freidora de aire","Fogón de leña"],m:1},
-{k:"no",t:"¿Hay algo que no coman?",o:["Comemos de todo","Pollo","Pescado","Lácteos","Huevo"],m:1},
+{k:"dieta",t:"¿Siguen alguna dieta?",o:[NODIET,"Vegetariana","Vegana","Sin gluten","Baja en carbohidratos","Baja en azúcar"],m:1},
+{k:"alergias",t:"¿Alguien es alérgico o intolerante a algo?",o:[NOALER,"Lácteos","Lactosa","Huevo","Gluten","Pescado","Mariscos"],m:1},
+{k:"no",t:"¿Hay algo que no les guste o no coman?",o:["Comemos de todo","Pollo","Res","Cerdo","Pescado","Lentejas y fríjoles"],m:1},
 {k:"bebidas",t:"¿Qué quieren tomar con las comidas?",o:["Jugo de naranja","Jugo de mandarina","Jugo de mora","Jugo de mango","Jugo de guanábana","Gaseosa","Agua","Sin bebidas"],m:1}];
 let A={gente:{a:1,n0:0,n1:0,n2:0,n3:0}},i=0;
 try{Object.assign(A,JSON.parse(localStorage.getItem("qhpc"))||{})}catch(e){}
@@ -246,7 +403,7 @@ function ask(){
   const on=()=>q.m?(A[q.k]||[]).includes(o):A[q.k]===o;
   b.setAttribute("aria-pressed",on());
   b.onclick=()=>{if(q.m){let s=A[q.k]||[];s=s.includes(o)?s.filter(x=>x!==o):[...s,o];
-    const X={no:"Comemos de todo",bebidas:"Sin bebidas"}[q.k];if(X)s=o===X?s.filter(x=>x===o):s.filter(x=>x!==X);A[q.k]=s}else A[q.k]=o;
+    const X={no:"Comemos de todo",bebidas:"Sin bebidas",dieta:NODIET,alergias:NOALER}[q.k];if(X)s=o===X?s.filter(x=>x===o):s.filter(x=>x!==X);A[q.k]=s}else A[q.k]=o;
     [...app.querySelectorAll("button[aria-pressed]")].forEach((x,j)=>x.setAttribute("aria-pressed",q.m?(A[q.k]||[]).includes(q.o[j]):A[q.k]===q.o[j]));err.textContent=""};
   app.append(b)});
  app.append(err);
@@ -260,13 +417,16 @@ function ask(){
 }
 function plan(){
  const g=A.gente,portions=g.a+.3*g.n0+.5*g.n1+.75*g.n2+g.n3;
- const banned=(A.no||[]).flatMap(x=>NO[x]||[]);
+ const banned=bannedList(),lac=(A.alergias||[]).includes("Lactosa");
+  const adapt=r=>lac&&r[1].leche?[r[0],Object.fromEntries(Object.entries(r[1]).map(([k,q])=>[k==="leche"?"lechedl":k,q])),r[2]]:r;
+  const RR={des:R.des.map(adapt),fuerte:R.fuerte.map(adapt)};
  const ok=r=>(!r[2]||r[2].some(e=>A.cocina.includes(e)))&&!Object.keys(r[1]).some(k=>banned.includes(k));
  const slots=[],count={des:0,fuerte:0};
  DIAS.filter(d=>A.dias.includes(d)).forEach(d=>["Desayuno","Almuerzo","Comida"].filter(m=>A.comidas.includes(m)).forEach(m=>{
-  const t=m==="Desayuno"?"des":"fuerte",list=R[t].filter(ok);
+  const t=m==="Desayuno"?"des":"fuerte",list=RR[t].filter(ok);
   slots.push({d,m,t,r:list.length?list[count[t]++%list.length]:null})}));
- const bev=(A.bebidas||[]).filter(x=>DK[x]);let di=0;
+ const bev0=(A.bebidas||[]).filter(x=>DK[x]);let bev=bev0.filter(x=>!(lowSugar()&&["Gaseosa","Jugo de naranja","Jugo de mandarina"].includes(x)));
+  const sugarCut=bev0.length>bev.length;if(bev0.length&&!bev.length)bev=["Agua"];let di=0;
  slots.forEach(s=>{s.drink=bev.length&&s.r?bev[di++%bev.length]:null});
  const max=+A.plata.replace(/\D/g,"");
  const cart=(extra)=>{const need={};slots.forEach(s=>s.r&&Object.entries(s.r[1]).forEach(([k,q])=>need[k]=(need[k]||0)+q*portions));
@@ -278,34 +438,46 @@ function plan(){
   const items=Object.entries(units).map(([k,n])=>[A.tienda==="D1"?P[k][0]:G[k],n,n*P[k][1]]);
   return{items,total:items.reduce((a,x)=>a+x[2],0)}};
  let c=cart(),changed=false,upgraded=false,drinksCut=false;
-  const fit=()=>{for(let n=0;n<150&&c.total>max;n++){let best=null;
-   slots.forEach(s=>{if(!s.r)return;const old=s.r;R[s.t].filter(ok).forEach(r=>{s.r=r;const t=cart().total;if(t<c.total&&(!best||t<best.t))best={s,r,t};});s.r=old;
-    if(s.drink&&s.drink!=="Agua"){const od=s.drink;s.drink="Agua";const t=cart().total;if(t<c.total&&(!best||t<best.t))best={s,d:"Agua",t};s.drink=od}});
-   if(!best)break;if(best.d){best.s.drink="Agua";drinksCut=true}else best.s.r=best.r;c=cart();changed=true}};
-  fit();
-  if(c.total>max&&slots.some(s=>s.drink&&s.drink!=="Agua")){slots.forEach(s=>{if(s.drink)s.drink="Agua"});drinksCut=true;changed=true;c=cart();fit()}
-  const trimmed=[];
+     const fit=(lv)=>{for(let n=0;n<250&&c.total>max;n++){let best=null;
+    const use={};slots.forEach(x=>x.r&&(use[x.r[0]]=(use[x.r[0]]||0)+1));
+    const isLeg=r=>Object.keys(r[1]).some(k=>k==="lenteja"||k==="frijol"||k==="garbanzo"),legN=slots.filter(x=>x.r&&isLeg(x.r)).length;
+    slots.forEach(s=>{if(!s.r)return;const old=s.r,same=slots.filter(x=>x.t===s.t).length,opts=RR[s.t].filter(ok),cap=lv<2?Math.max(2,Math.ceil(same/opts.length)+1)+(lv?2:0):99;
+     opts.forEach(r=>{if(r!==old&&(use[r[0]]||0)>=cap)return;if(lv<2&&r!==old&&isLeg(r)&&!isLeg(old)&&legN>=(lv?4:2))return;s.r=r;const t=cart().total;if(t<c.total&&(!best||t<best.t))best={s,r,t};});s.r=old;
+     if(s.drink&&s.drink!=="Agua"){const od=s.drink;s.drink="Agua";const t=cart().total;if(t<c.total&&(!best||t<best.t))best={s,d:"Agua",t};s.drink=od}});
+    if(!best)break;if(best.d){best.s.drink="Agua";drinksCut=true}else best.s.r=best.r;c=cart();changed=true}};
+   const fitAll=()=>{fit(0);if(c.total>max)fit(1);if(c.total>max)fit(2)};
+   fitAll();
+   if(c.total>max&&slots.some(s=>s.drink&&s.drink!=="Agua")){slots.forEach(s=>{if(s.drink)s.drink="Agua"});drinksCut=true;changed=true;c=cart();fitAll()}
+const trimmed=[];
   while(c.total>max&&slots.filter(s=>s.r).length>1){trimmed.unshift(slots.pop());c=cart()}
 const target=max*.97;
  if(!trimmed.length&&c.total<=target)for(let pass=0;pass<6;pass++){let moved=false;
   slots.forEach(s=>{if(!s.r)return;const old=s.r,u={};slots.forEach(x=>x.r&&(u[x.r[0]]=(u[x.r[0]]||0)+1));
-   const same=slots.filter(x=>x.t===s.t).length,opts=R[s.t].filter(ok),cap=Math.max(1,Math.ceil(same/opts.length));
+   const same=slots.filter(x=>x.t===s.t).length,opts=RR[s.t].filter(ok),cap=Math.max(1,Math.ceil(same/opts.length));
    let best=old,bt=cart().total;
    opts.forEach(r=>{if(r===old||(u[r[0]]||0)>=cap)return;s.r=r;const t=cart().total;if(t<=target&&t>bt){best=r;bt=t}});
    s.r=best;if(best!==old){moved=true;upgraded=true}});
   if(!moved)break}
- const pool=["manzana","arandano","leche","huevo","queso","papafr","nuggets","pechugaf","salmon","camaron","crema"].filter(k=>!banned.includes(k)),extra={};
+ const pool=["manzana","arandano","aguacate",lac?"lechedl":"leche","huevo","queso","champinon","brocoli","papafr","nuggets","pechugaf","res","lomo","salmon","camaron","crema"].filter(k=>!banned.includes(k)),extra={};
  if(!trimmed.length&&slots.some(s=>s.r))for(let round=0;round<12;round++){let add=false;
   pool.forEach(k=>{if(cart({...extra,[k]:(extra[k]||0)+1}).total<=target){extra[k]=(extra[k]||0)+1;add=true}});
   if(!add)break}
  c=cart(extra);
- return{slots,max,changed,upgraded,trimmed,drinksCut,portions,people:g.a+g.n0+g.n1+g.n2+g.n3,extras:Object.keys(extra).length>0,...c};
+ return{slots,max,changed,upgraded,trimmed,drinksCut,sugarCut,portions,people:g.a+g.n0+g.n1+g.n2+g.n3,extras:Object.keys(extra).length>0,...c};
 }
 function result(){
  const p=plan(),d1=A.tienda==="D1";app.innerHTML="";track("menu_visto",{tienda:A.tienda,presupuesto:A.plata,gasto:Math.round(p.total)});
  const t=el("div",null,"total");t.append(el("span",d1?"Su mercado en D1 cuesta aproximadamente":"Todavía no tenemos precios de "+A.tienda+". Como referencia, en D1 costaría"),el("b",money(p.total)),
   el("span",!d1?"En "+A.tienda+" el valor puede ser distinto.":p.total<=p.max?"Le sobran "+money(p.max-p.total)+(p.max-p.total>p.max*.15?". Agregue más días o comidas para aprovecharlo.":""):"Se pasa por "+money(p.total-p.max)+". Pruebe con menos días o comidas."));
  app.append(t);
+ {const dd=(A.dieta||[]).filter(x=>x!==NODIET),al=(A.alergias||[]).filter(x=>x!==NOALER),nl=p.slots.filter(s=>!s.r).length;
+  if(dd.length||al.length||nl){const nb=el("div",null,"sug");nb.append(el("b","Menú adaptado a su familia"));
+   if(dd.length)nb.append(el("span","Dieta: "+dd.join(", ").toLowerCase()+"."));
+   if(al.length)nb.append(el("span","Sin ingredientes con: "+al.join(", ").toLowerCase()+"."));
+   if(p.sugarCut)nb.append(el("span","Quitamos las bebidas con azúcar y pusimos agua o jugos de pulpa sin azúcar."));
+   if(nl)nb.append(el("span","Con esas restricciones no encontramos platos para "+nl+(nl>1?" comidas":" comida")+". Pruebe con otras respuestas o con otros equipos de cocina."));
+   nb.append(el("span","Esta app no reemplaza a un médico o nutricionista. Si hay diabetes, hipertensión, celiaquía o una alergia grave, consulte a su médico y lea siempre la etiqueta de cada producto, porque puede contener trazas de otros ingredientes."));
+   app.append(nb)}}
  if(p.trimmed.length||p.drinksCut){const sg=el("div",null,"sug");sg.append(el("b","Sugerido para su presupuesto"));
   if(p.trimmed.length){const by={};p.trimmed.forEach(s=>(by[s.d]=by[s.d]||[]).push(s.m));
    sg.append(el("span","Con "+money(p.max)+" le alcanza para "+p.slots.filter(s=>s.r).length+" de "+(p.slots.length+p.trimmed.length)+" comidas, y armamos el menú con los platos que más rinden."),
